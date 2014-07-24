@@ -1,1 +1,0 @@
-# White Matter Segmentation Pipeline
