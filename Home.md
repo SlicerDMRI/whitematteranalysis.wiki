@@ -1,10 +1,15 @@
 Welcome to the whitematteranalysis wiki!
 
 # Running the Clustering Pipeline
+
 Brief Outline of Steps
+
 1. wm_registermultisubject.py
+
 **Runs a multisubject unbiased group registration of tractography. 
+
 **This is used to create the atlas and is typically used on the control subject data.
+
 2. wm_cluster_atlas.py
 Runs clustering of tractography for multiple subjects to create an atlas.  Clusters can be viewed in Slicer following this step.
 3. wm_register_to_atlas.py
