@@ -29,7 +29,7 @@ Additional command: **wm_cluster_subject.py**
 * Commands can be entered from anywhere, but the entire path to the file must be used. 
 In most cases, the required command is something like 
 
-``“python   path_to_script   path_to_input_directory   path_to_output_directory``
+``python   path_to_script   path_to_input_directory   path_to_output_directory``
 
 * The output file(s) will be created in the output directory you specify. Generally, the directory will be created for you if it does not exist.
 
