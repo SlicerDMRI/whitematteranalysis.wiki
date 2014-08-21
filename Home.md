@@ -41,3 +41,5 @@ In most cases, the required command is something like
 Example: 
 
 ``% python whitematteranalysis/bin/wm_register_multisubject.py –h``
+
+Thank you to Julie Marie Stamm for her help writing these instructions.
