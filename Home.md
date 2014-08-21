@@ -31,13 +31,13 @@ In most cases, the required command is something like
 
 ``“python   path_to_script   path_to_input_directory   path_to_output_directory``
 
-* The output file(s) will be created in the directory you specify. Generally, the directory will be created for you if it does not exist.
+* The output file(s) will be created in the output directory you specify. Generally, the directory will be created for you if it does not exist.
 
 * Clustering commands can be found in the bin directory of whitematteranalysis:
 
 ``whitematteranalysis/bin/``
 
-* Getting the “Help” menu for any of the scripts: Enter “python” then space, then the full path to the script, followed by “-h”.  This can be run from any directory.  
+* To get the help menu for any of the scripts: Enter “python” then space, then the full path to the script, followed by “-h”.  This can be run from any directory.  
 Example: 
 
-``<1862> pnl-t55-8 /net/lmi-terastation-a/mnt/array1/share/pnl/Collaborators/jstamm/NFL_Clustering% python /projects/schiz/software/whitematteranalysis/whitematteranalysis/bin/wm_register_multisubject.py –h> 
+``% python whitematteranalysis/bin/wm_register_multisubject.py –h``
