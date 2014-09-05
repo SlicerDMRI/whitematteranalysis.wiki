@@ -1,5 +1,11 @@
 Welcome to the whitematteranalysis wiki!
 
+White Matter Analysis provides clustering and tractography analysis tools.
+
+It implements algorithms from publications listed here: http://projects.iq.harvard.edu/whitematteranalysis/publications
+
+Also see the github.io page here: http://ljod.github.io/whitematteranalysis/
+
 ## Running the Clustering Pipeline
 
 **wm_registermultisubject.py**
