@@ -19,8 +19,9 @@ whitematteranalysis/Slicer4/TractCluster/PickTracts
 
 ## Use Pick Tracts
 
-* The module can be found under Examples->PickTracts in the modules list.
-* Load a mrml file produced by whitematteranalysis clustering or atlas building.
-* Follow the instructions under Help in the PickTracts module.
+* Run Slicer 4.
+* Go to Examples->PickTracts in the modules list.
+* Load a mrml file (Slicer scene file) produced by whitematteranalysis clustering or atlas building.
+* To pick, label, and group tracts, follow the instructions under Help in the PickTracts module.
 
 
