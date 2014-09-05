@@ -7,5 +7,6 @@ It implements algorithms from publications listed here: http://projects.iq.harva
 Also see the github.io page here: http://ljod.github.io/whitematteranalysis/
 
 ## Documentation
+* Input and output file formats: https://github.com/ljod/whitematteranalysis/wiki/Inputs-and-Outputs
 * Using the clustering: https://github.com/ljod/whitematteranalysis/wiki/Running-the-Clustering-Pipeline
 * Interacting with output in Slicer4: https://github.com/ljod/whitematteranalysis/wiki/Installing-Pick-Tracts
