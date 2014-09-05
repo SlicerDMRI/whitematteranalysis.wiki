@@ -8,5 +8,7 @@ For the whitematteranalysis scripts, the input is either one vtkPolyData file or
 
 The output data, depending on the script that is run, will be clustered or registered vtkPolyData files. For atlas creation and application of the atlas to segment individual subjects, a MRML (Slicer 4 scene) file will also be produced for visualization of the output.
 
+The MRML file, when opened in Slicer, should display something like this, where the spectral embedding has been used to give color to each cluster.
+
 
 
