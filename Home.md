@@ -6,3 +6,7 @@ It implements algorithms from publications listed here: http://projects.iq.harva
 
 Also see the github.io page here: http://ljod.github.io/whitematteranalysis/
 
+Please see the documentation
+Using the clustering: 
+
+Interacting with output in Slicer4: https://github.com/ljod/whitematteranalysis/wiki/Installing-Pick-Tracts
