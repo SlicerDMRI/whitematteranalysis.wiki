@@ -14,7 +14,7 @@ Ruizhi Liao
 * Point Slicer to the PickTracts directory using the following steps.
 * Go to Edit->Application Settings. The Settings window will pop up.
 * Choose Modules from the menu in the left part of the window.
-* Under Additional Module Paths, add the path to the PickTracts directory. This should be the path on your system to where you installed whitematteranalysis, followed by the path to Pick Tracts: 
+* Under Additional Module Paths, add the path to the PickTracts directory. (Click the arrow to the right if you don't see an Add button.) This path should be the path on your system to where you installed whitematteranalysis, followed by the path to Pick Tracts: 
 whitematteranalysis/Slicer4/TractCluster/PickTracts
 * Slicer will ask to restart in order to find the module.
 
