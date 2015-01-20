@@ -23,6 +23,10 @@ The following scripts are located in the whitematteranalysis/bin directory. Inpu
 * This code registers the atlas to the subject for comparison.
 * This analyzes the full subject dataset.
 
+**wm_separate_clusters_by_hemisphere.py**
+
+* If bilateral clustering was performed, run this after labeling a subject to separate clusters into right and left hemispheres.
+
 Additional command: **wm_cluster_subject.py** 
 	
 * Clusters tractography from a single subject
