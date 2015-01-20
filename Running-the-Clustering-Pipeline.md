@@ -10,7 +10,7 @@ The following scripts are located in the whitematteranalysis/bin directory. Inpu
 **wm_registermultisubject.py**
 
 * Runs a multisubject unbiased group registration of tractography. 
-* This is used to before clustering the atlas and is typically used on the control subject data.
+* This is used before clustering the atlas and is typically used on the control subject data.
 
 **wm_cluster_atlas.py**
 
