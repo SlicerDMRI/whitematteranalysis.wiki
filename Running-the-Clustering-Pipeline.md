@@ -2,6 +2,11 @@
 
 The following scripts are located in the whitematteranalysis/bin directory. Input data (fiber tracts) must be in vtkPolyData format, in either a .vtk or a .vtp file.
 
+**wm_quality_control_tractography.py**
+
+* First step in the pipeline to check tractography files for errors.
+* Outputs rendered images of each subject and information about fiber length distributions.
+
 **wm_registermultisubject.py**
 
 * Runs a multisubject unbiased group registration of tractography. 
