@@ -5,7 +5,7 @@ The following scripts are located in the whitematteranalysis/bin directory.
 To get more information on any script, run it with the --help flag as follows:
 
 ```
-python ~/software/whitematteranalysis/bin/wNAME_OF_SCRIPT.py --help
+python ~/software/whitematteranalysis/bin/wm_NAME_OF_SCRIPT.py --help
 ```
 
 
