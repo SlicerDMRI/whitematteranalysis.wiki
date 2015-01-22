@@ -11,6 +11,7 @@ The following scripts are located in the whitematteranalysis/bin directory. Inpu
 
 * Runs a multisubject unbiased group registration of tractography. 
 * This is used before clustering the atlas and is typically used on the control subject data.
+* Example command to use 12 processors:
 
 ```
 python ~/software/whitematteranalysis/bin/wm_register_multisubject.py 
