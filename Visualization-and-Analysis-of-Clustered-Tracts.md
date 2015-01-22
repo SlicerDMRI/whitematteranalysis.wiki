@@ -1,7 +1,6 @@
-## Visualization and Analysis of Clustered Tracts
-
 ### Visualization
 * Load output clustered_tracts.mrml file into Slicer.
+* The output clusters are vtkPolyData format and could be viewed with other programs that support vtk.
 
 ### Organization/Labeling
 * Organize atlas clusters into labeled regions of interest for your study in the Models module of Slicer.
