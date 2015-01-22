@@ -13,9 +13,9 @@ python ~/software/whitematteranalysis/bin/wm_NAME_OF_SCRIPT.py --help
 * First step in the pipeline to check tractography files for errors.
 * Outputs rendered images of each subject and information about fiber length distributions.
 * Input fiber tracts must be in vtkPolyData format, in either .vtk or .vtp files.
-
+* Example command to perform quality control on all files in the input_tractography directory:
 ```
-python ~/software//whitematteranalysis/bin/wm_quality_control_tractography.py 
+python ~/software/whitematteranalysis/bin/wm_quality_control_tractography.py 
 input_tractography/ qc_output/
 ```
 
