@@ -8,13 +8,15 @@ To get more information on any script, run it with the --help flag as follows:
 python ~/software/whitematteranalysis/bin/wm_NAME_OF_SCRIPT.py --help
 ```
 
-
-
 **wm_quality_control_tractography.py**
 
 * First step in the pipeline to check tractography files for errors.
 * Outputs rendered images of each subject and information about fiber length distributions.
 * Input fiber tracts must be in vtkPolyData format, in either .vtk or .vtp files.
+
+```
+python ~/software//whitematteranalysis/bin/wm_quality_control_tractography.py input_tractography/ qc_output/
+```
 
 **wm_registermultisubject.py**
 
