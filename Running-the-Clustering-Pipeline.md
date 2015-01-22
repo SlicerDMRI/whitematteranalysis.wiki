@@ -1,6 +1,13 @@
 ## Running the Clustering Pipeline
 
-The following scripts are located in the whitematteranalysis/bin directory. Input data (fiber tracts) must be in vtkPolyData format, in either a .vtk or a .vtp file.
+The following scripts are located in the whitematteranalysis/bin directory. To get more information on any script, run it with the --help flag as follows:
+
+```
+python ~/software/whitematteranalysis/bin/wNAME_OF_SCRIPT.py --help
+```
+
+
+Input data (fiber tracts) must be in vtkPolyData format, in either a .vtk or a .vtp file.
 
 **wm_quality_control_tractography.py**
 
