@@ -15,7 +15,8 @@ python ~/software/whitematteranalysis/bin/wm_NAME_OF_SCRIPT.py --help
 * Input fiber tracts must be in vtkPolyData format, in either .vtk or .vtp files.
 
 ```
-python ~/software//whitematteranalysis/bin/wm_quality_control_tractography.py input_tractography/ qc_output/
+python ~/software//whitematteranalysis/bin/wm_quality_control_tractography.py 
+input_tractography/ qc_output/
 ```
 
 **wm_registermultisubject.py**
