@@ -32,9 +32,9 @@ python ~/software/whitematteranalysis/bin/wm_cluster_atlas.py
 
 **wm_label_from_atlas.py**
 
-* Labels tractography for single cases according to the multi-subject cluster representation created in step 2
-* This code registers the atlas to the subject for comparison.
-* This analyzes the full subject dataset.
+* Labels tractography for single cases according to the cluster atlas.
+* This code can register the atlas to the subject (-reg).
+* This step should be run for each subject in the full dataset to be analyzed.
 
 **wm_separate_clusters_by_hemisphere.py**
 
