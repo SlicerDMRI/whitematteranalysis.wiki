@@ -11,4 +11,5 @@
 * (Pick Tracts is an alternative but does not yet support hierarchy creation.)
 
 ### Measurement
-* The Fiber Tract Measurements module takes as input the MRML file with the hierarchy, and outputs measured values in each structure of the hierarchy. (somewhat under construction)
+* The Fiber Tract Scalar Measurements module takes as input the MRML file with the hierarchy, and outputs measured values in each structure of the hierarchy. (somewhat under construction)
+* Slicer labs page for this module: http://www.slicer.org/slicerWiki/index.php/Documentation/Labs/FiberTractMeasurementAndVisualization
