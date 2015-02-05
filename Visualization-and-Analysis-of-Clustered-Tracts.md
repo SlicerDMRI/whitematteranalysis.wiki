@@ -1,6 +1,7 @@
 ### Visualization
 * Load output clustered_tracts.mrml file into Slicer. This will load all clusters into the scene.
 * The output clusters are vtkPolyData format and could be viewed with other programs that support vtk.
+* The percentage of each fiber bundle (cluster) that is visible is controlled by the SubsamplingRatio in the MRML file. If you would like to change this for all tracts at once, the easiest way is to edit the MRML file in a text editor.
 
 ### Organization/Labeling
 * Organize atlas clusters into labeled regions of interest for your study in the Models module of Slicer.
