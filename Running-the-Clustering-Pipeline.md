@@ -5,6 +5,7 @@ The commands for running the clustering pipeline are listed below in bold text w
 ```
 wm_NAME_OF_SCRIPT.py --help
 ```
+The output file(s) will be created in the output directory you specify. Generally, the output directory will be created for you if it does not exist.
 
 **wm_quality_control_tractography.py**
 
@@ -36,7 +37,7 @@ wm_register_multisubject_faster.py -l 80 -j 12 -f 20000
 ```
 wm_cluster_atlas.py -l 80 -f 10000 
 -nystrom_sample 5000 -k 400 -j 6 
-registered_input/ atlas_controls_l80_f10000_n5000_k400_j6
+registered_input/ atlas_output_l80_f10000_n5000_k400_j6/
 ```
 **wm_register_to_atlas_new.py**
 * This code registers a single subject to the registration_atlas.vtk that was created by multisubject registration.
@@ -62,8 +63,6 @@ Please see instructions for **data analysis and visualization** here:
 https://github.com/ljod/whitematteranalysis/wiki/Visualization-and-Analysis-of-Clustered-Tracts
 
 ## Help
-
-* The output file(s) will be created in the output directory you specify. Generally, the directory will be created for you if it does not exist.
 
 * Test input data to try running the commands can be found within the test directory:
 
