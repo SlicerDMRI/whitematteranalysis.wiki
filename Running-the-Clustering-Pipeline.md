@@ -13,20 +13,17 @@ wm_NAME_OF_SCRIPT.py --help
 * Input fiber tracts must be in vtkPolyData format, in either .vtk or .vtp files.
 * Example command to perform quality control on all files in the input_tractography directory:
 ```
-python ~/software/whitematteranalysis/bin/wm_quality_control_tractography.py 
-input_tractography/ qc_output/
+wm_quality_control_tractography.py input_tractography/ qc_output/
 ```
 
-**wm_registermultisubject.py**
+**wm_registermultisubject_faster.py**
 
 * Runs a multisubject unbiased group registration of tractography. 
 * This is used before clustering the atlas and is typically used on the control subject data.
-* Example command to use 12 processors:
+* Example command to use 12 processors (this is a good number if there are 12 subjects being registered):
 
 ```
-python ~/software/whitematteranalysis/bin/wm_register_multisubject.py 
--l 80 -j 12 -f 1000 ~/data/controls/test_reg_l80_f1000_j12_controls_sym 
--midsag_symmetric
+wm_register_multisubject_faster.py -l 80 -j 12 -f 20000 ~/data/controls/test_reg_l80_f1000_j12_controls_sym -midsag_symmetric
 ```
 **wm_cluster_atlas.py**
 
