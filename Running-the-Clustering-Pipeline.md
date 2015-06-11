@@ -26,7 +26,7 @@ wm_quality_control_tractography.py input_tractography/ qc_output/
 
 ```
 wm_register_multisubject_faster.py -l 80 -j 12 -f 20000 
--midsag_symmetric -mode affine input_data/ registered_output/
+-midsag_symmetric -mode affine input_tractography/ registered_tractography/
 ```
 **wm_cluster_atlas.py**
 
@@ -37,7 +37,7 @@ wm_register_multisubject_faster.py -l 80 -j 12 -f 20000
 ```
 wm_cluster_atlas.py -l 80 -f 10000 
 -nystrom_sample 5000 -k 400 -j 6 
-registered_input/ atlas_output_l80_f10000_n5000_k400_j6/
+registered_tractography/ atlas_output_l80_f10000_n5000_k400_j6/
 ```
 **wm_register_to_atlas_new.py**
 * This code registers a single subject to the registration_atlas.vtk that was created by multisubject registration.
