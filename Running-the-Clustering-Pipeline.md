@@ -25,7 +25,7 @@ wm_quality_control_tractography.py input_tractography/ qc_output/
 
 ```
 wm_register_multisubject_faster.py -l 80 -j 12 -f 20000 
--midsag_symmetric -mode affine input_data registered_output
+-midsag_symmetric -mode affine input_data/ registered_output/
 ```
 **wm_cluster_atlas.py**
 
@@ -57,8 +57,8 @@ Additional command: **wm_cluster_subject.py**
 * Clusters tractography from a single subject
 * This is not commonly used.  It is generally used for experimenting with one subject.
 
-**Data analysis and visualization**
-Please see instructions here:
+
+Please see instructions for **data analysis and visualization** here:
 https://github.com/ljod/whitematteranalysis/wiki/Visualization-and-Analysis-of-Clustered-Tracts
 
 ## Help
