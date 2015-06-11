@@ -1,11 +1,9 @@
 ## Running the Clustering Pipeline
 
-The following scripts are located in the whitematteranalysis/bin directory. 
-
-To get more information on any script, run it with the --help flag as follows:
+The commands for running the clustering pipeline are listed below in bold text with a brief explanation of their use. To get more information on any command, run it with the --help flag as follows:
 
 ```
-python ~/software/whitematteranalysis/bin/wm_NAME_OF_SCRIPT.py --help
+wm_NAME_OF_SCRIPT.py --help
 ```
 
 **wm_quality_control_tractography.py**
