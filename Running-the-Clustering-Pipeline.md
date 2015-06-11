@@ -7,6 +7,8 @@ wm_NAME_OF_SCRIPT.py --help
 ```
 The output file(s) will be created in the output directory you specify. The output directory you specify will be created for you if it does not exist.
 
+### Initial data quality control
+
 **wm_quality_control_tractography.py**
 
 * First step in the pipeline to check tractography files for errors.
@@ -41,6 +43,9 @@ wm_cluster_atlas.py -l 80 -f 10000
 -nystrom_sample 5000 -k 400 -j 6 
 registered_tractography/ atlas_output_l80_f10000_n5000_k400_j6/
 ```
+
+### Commands to apply the atlas to a new subject
+
 **wm_register_to_atlas_new.py**
 * This code registers a single subject to the registration_atlas.vtk that was created by multisubject registration.
 * This should be run before clustering from the atlas (unless you want the output in subject space--in that case, see below -reg parameter).
