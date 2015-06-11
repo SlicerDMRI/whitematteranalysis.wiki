@@ -20,10 +20,11 @@ wm_quality_control_tractography.py input_tractography/ qc_output/
 
 * Runs a multisubject unbiased group registration of tractography. 
 * This is used before clustering the atlas and is typically used on the control subject data.
+* This command can run affine or nonlinear registration (affine should be run first).
 * Example command to use 12 processors (this is a good number if there are 12 subjects being registered):
 
 ```
-wm_register_multisubject_faster.py -l 80 -j 12 -f 20000 ~/data/controls/test_reg_l80_f1000_j12_controls_sym -midsag_symmetric
+wm_register_multisubject_faster.py -l 80 -j 12 -f 20000 -midsag_symmetric -mode affine input_data registered_output
 ```
 **wm_cluster_atlas.py**
 
