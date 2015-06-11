@@ -24,7 +24,8 @@ wm_quality_control_tractography.py input_tractography/ qc_output/
 * Example command to use 12 processors (this is a good number if there are 12 subjects being registered):
 
 ```
-wm_register_multisubject_faster.py -l 80 -j 12 -f 20000 -midsag_symmetric -mode affine input_data registered_output
+wm_register_multisubject_faster.py -l 80 -j 12 -f 20000 
+-midsag_symmetric -mode affine input_data registered_output
 ```
 **wm_cluster_atlas.py**
 
