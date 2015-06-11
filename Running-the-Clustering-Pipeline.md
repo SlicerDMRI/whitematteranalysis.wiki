@@ -32,9 +32,7 @@ wm_register_multisubject_faster.py -l 80 -j 12 -f 20000 ~/data/controls/test_reg
 * The parameters used will affect the overall run time and depend on the fiber length distribution, number of fibers per subject, and total number of fibers in the whole population. You can find this information using the quality control script.
 * Example command, where length 80mm is for UKF two-tensor tractography in adults (try e.g. 40mm for single tensor tracts, which are shorter overall).
 ```
-python ~/software/whitematteranalysis/bin/wm_cluster_atlas.py 
--l 80 -f 10000 -nystrom_sample 5000 -k 400 -j 6 
-~/data/registered_input/ atlas_controls_l80_f10000_n5000_k400_j6
+wm_cluster_atlas.py -l 80 -f 10000 -nystrom_sample 5000 -k 400 -j 6 registered_input/ atlas_controls_l80_f10000_n5000_k400_j6
 ```
 
 **wm_label_from_atlas.py**
@@ -54,21 +52,10 @@ Additional command: **wm_cluster_subject.py**
 
 ## Help
 
-* In order to use any of the commands, “python” must be entered first
-* Commands can be entered from anywhere, but the entire path to the file must be used. 
-In most cases, the required command is something like 
-
-``python   path_to_script   path_to_input_directory   path_to_output_directory``
-
 * The output file(s) will be created in the output directory you specify. Generally, the directory will be created for you if it does not exist.
 
-* Clustering commands can be found in the bin directory of whitematteranalysis:
+* The source code of the clustering commands can be found in the bin directory of whitematteranalysis:
 
 ``whitematteranalysis/bin/``
-
-* To get the help menu for any of the scripts: Enter “python” then space, then the full path to the script, followed by “-h”.  This can be run from any directory.  
-Example: 
-
-``% python whitematteranalysis/bin/wm_register_multisubject.py –h``
 
 Thank you to Julie Marie Stamm for her help writing these instructions.
