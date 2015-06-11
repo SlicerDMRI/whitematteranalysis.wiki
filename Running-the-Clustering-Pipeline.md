@@ -38,11 +38,14 @@ wm_cluster_atlas.py -l 80 -f 10000
 -nystrom_sample 5000 -k 400 -j 6 
 registered_input/ atlas_controls_l80_f10000_n5000_k400_j6
 ```
+**wm_register_to_atlas_new.py**
+* This code registers a single subject to the registration_atlas.vtk that was created by multisubject registration.
+* This should be run before clustering from the atlas (unless you want the output in subject space--in that case, see below -reg parameter).
 
-**wm_label_from_atlas.py**
+**wm_cluster_from_atlas.py**
 
-* Labels tractography for single cases according to the cluster atlas.
-* This code can register the atlas to the subject (-reg).
+* Clusters tractography for single cases according to the cluster atlas.
+* This code can (optionally) register the atlas to the subject space (-reg).
 * This step should be run for each subject in the full dataset to be analyzed.
 
 **wm_separate_clusters_by_hemisphere.py**
@@ -58,13 +61,12 @@ Additional command: **wm_cluster_subject.py**
 
 * The output file(s) will be created in the output directory you specify. Generally, the directory will be created for you if it does not exist.
 
-* The source code of the clustering commands can be found in the bin directory of whitematteranalysis:
-
-``whitematteranalysis/bin/``
-
 * Test input data to try running the commands can be found within the test directory:
 
 ``whitematteranalysis/test/test_data``
 
+* The source code of the clustering commands can be found in the bin directory of whitematteranalysis:
+
+``whitematteranalysis/bin/``
 
 Thank you to Julie Marie Stamm for her help writing these instructions.
