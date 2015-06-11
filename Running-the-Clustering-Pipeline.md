@@ -5,7 +5,7 @@ The commands for running the clustering pipeline are listed below in bold text w
 ```
 wm_NAME_OF_SCRIPT.py --help
 ```
-The output file(s) will be created in the output directory you specify. Generally, the output directory will be created for you if it does not exist.
+The output file(s) will be created in the output directory you specify. The output directory you specify will be created for you if it does not exist.
 
 **wm_quality_control_tractography.py**
 
