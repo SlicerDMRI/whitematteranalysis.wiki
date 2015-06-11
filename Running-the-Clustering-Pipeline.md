@@ -17,6 +17,7 @@ The output file(s) will be created in the output directory you specify. The outp
 wm_quality_control_tractography.py input_tractography/ qc_output/
 ```
 
+### Commands to create a cluster atlas
 **wm_registermultisubject_faster.py**
 
 * Runs a multisubject unbiased group registration of tractography. 
