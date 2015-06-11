@@ -62,4 +62,9 @@ Additional command: **wm_cluster_subject.py**
 
 ``whitematteranalysis/bin/``
 
+* Test input data to try running the commands can be found within the test directory:
+
+``whitematteranalysis/test/test_data``
+
+
 Thank you to Julie Marie Stamm for her help writing these instructions.
