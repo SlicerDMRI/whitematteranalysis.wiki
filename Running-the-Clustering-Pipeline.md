@@ -57,6 +57,10 @@ Additional command: **wm_cluster_subject.py**
 * Clusters tractography from a single subject
 * This is not commonly used.  It is generally used for experimenting with one subject.
 
+**Data analysis and visualization**
+Please see instructions here:
+https://github.com/ljod/whitematteranalysis/wiki/Visualization-and-Analysis-of-Clustered-Tracts
+
 ## Help
 
 * The output file(s) will be created in the output directory you specify. Generally, the directory will be created for you if it does not exist.
