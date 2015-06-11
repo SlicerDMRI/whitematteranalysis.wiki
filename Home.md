@@ -1,5 +1,3 @@
-Welcome to the whitematteranalysis wiki!
-
 White Matter Analysis (WMA) provides clustering and tractography analysis tools. For an overview of how to start working with WMA, start here: https://github.com/ljod/whitematteranalysis/wiki/Running-the-Clustering-Pipeline
 
 WMA implements algorithms from publications listed here: http://projects.iq.harvard.edu/whitematteranalysis/publications
