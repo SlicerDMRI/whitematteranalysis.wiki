@@ -34,7 +34,9 @@ wm_register_multisubject_faster.py -l 80 -j 12 -f 20000
 * The parameters used will affect the overall run time and depend on the fiber length distribution, number of fibers per subject, and total number of fibers in the whole population. You can find this information using the quality control script.
 * Example command, where length 80mm is for UKF two-tensor tractography in adults (try e.g. 40mm for single tensor tracts, which are shorter overall).
 ```
-wm_cluster_atlas.py -l 80 -f 10000 -nystrom_sample 5000 -k 400 -j 6 registered_input/ atlas_controls_l80_f10000_n5000_k400_j6
+wm_cluster_atlas.py -l 80 -f 10000 
+-nystrom_sample 5000 -k 400 -j 6 
+registered_input/ atlas_controls_l80_f10000_n5000_k400_j6
 ```
 
 **wm_label_from_atlas.py**
