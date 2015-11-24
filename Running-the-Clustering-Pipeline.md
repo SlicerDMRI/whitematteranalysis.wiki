@@ -41,8 +41,8 @@ wm_register_multisubject_faster.py -l 20 -j 12 -f 20000
 * Example command, where length 80mm is for UKF two-tensor tractography in adults (try e.g. 40mm for single tensor tracts, which are shorter overall).
 ```
 wm_cluster_atlas.py -l 80 -f 10000 
--nystrom_sample 5000 -k 400 -j 6 
-registered_tractography/ atlas_output_l80_f10000_n5000_k400_j6/
+-nystrom_sample 2500 -k 400 -j 6 
+registered_tractography/ atlas_output_l80_f10000_n2500_k400_j6/
 ```
 
 ### Commands to apply the atlas to a new subject
