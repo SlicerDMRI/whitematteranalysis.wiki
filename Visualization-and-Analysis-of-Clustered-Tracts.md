@@ -1,3 +1,5 @@
+First install 3D Slicer from www.slicer.org.
+
 ### Visualization
 * Load output clustered_tracts.mrml file into Slicer. This will load all clusters into the scene.
 * The output clusters are vtkPolyData format and could be viewed with other programs that support vtk.
