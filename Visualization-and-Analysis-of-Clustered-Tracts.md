@@ -19,3 +19,7 @@ inputdir=PATH_OF_FIBER_CLUSTERS
 outputtxt=PATH_OF_FIBER_CLUSTERS/measurements.txt
 $cli --inputtype Fibers_File_Folder --inputdirectory $inputdir --outputfile $outputtxt --format Column_Hierarchy --separator Tab 
 ```
+* An example command line to measure also using a fiber hierarchy (for example to combine corpus subregions together and correctly measure their mean FA):
+```
+/opt/quarantine/slicer/nightly/build/lib/Slicer-4.5/cli-modules/FiberTractMeasurements --outputfile /projects/saba/SCZsubtype_classification_project/file_FibersHierarchy2.csv --inputdirectory /projects/saba/SCZsubtype_classification_project/wma_output_new/ApplyAtlasToNewSubjects/ClusterByHemisphere/S015/tracts_commissural/ --fiberHierarchy /projects/saba/SCZsubtype_classification_project/wma_output_new/ApplyAtlasToNewSubjects/ClusterByHemisphere/S015/tracts_commissural/clustered_tracts_mod2.mrml#vtkMRMLModelHierarchyNode1 -i Fibers_Hierarchy --separator Tab
+```
