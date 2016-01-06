@@ -13,7 +13,9 @@
 ### Measurement
 * The Fiber Tract Scalar Measurements module takes as input the MRML file with the hierarchy, and outputs measured values in each structure of the hierarchy. (somewhat under construction)
 * To measure automatically from all fiber clusters in a directory:
-``cli=SLICER_SUPERBUILD_PATH/Slicer-build/lib/Slicer-4.5/cli-modules/FiberTractMeasurements
+```
+cli=SLICER_SUPERBUILD_PATH/Slicer-build/lib/Slicer-4.5/cli-modules/FiberTractMeasurements
 inputdir=PATH_OF_FIBER_CLUSTERS
 outputtxt=PATH_OF_FIBER_CLUSTERS/measurements.txt
-$cli --inputtype Fibers_File_Folder --inputdirectory $inputdir --outputfile $outputtxt --format Column_Hierarchy --separator Tab ``
+$cli --inputtype Fibers_File_Folder --inputdirectory $inputdir --outputfile $outputtxt --format Column_Hierarchy --separator Tab 
+```
