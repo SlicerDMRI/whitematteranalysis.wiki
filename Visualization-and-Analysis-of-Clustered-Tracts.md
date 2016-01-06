@@ -11,7 +11,7 @@
 * (Pick Tracts is an alternative but does not yet support hierarchy creation.)
 
 ### Measurement
-* The Fiber Tract Scalar Measurements module takes as input the MRML file with the hierarchy, and outputs measured values in each structure of the hierarchy. (somewhat under construction)
+* The Fiber Tract Scalar Measurements module takes as input the MRML file with the hierarchy, and outputs measured values in each structure of the hierarchy. It can also simply measure all fiber files in a directory.
 * To measure automatically from all fiber clusters in a directory:
 ```
 cli=SLICER_SUPERBUILD_PATH/Slicer-build/lib/Slicer-4.5/cli-modules/FiberTractMeasurements
@@ -19,7 +19,8 @@ inputdir=PATH_OF_FIBER_CLUSTERS
 outputtxt=PATH_OF_FIBER_CLUSTERS/measurements.txt
 $cli --inputtype Fibers_File_Folder --inputdirectory $inputdir --outputfile $outputtxt --format Column_Hierarchy --separator Tab 
 ```
-* An example command line to measure also using a fiber hierarchy (for example to combine corpus subregions together and correctly measure their mean FA):
+* To measure using a fiber hierarchy (for example to combine corpus subregions together and correctly measure their mean FA):
 ```
 /opt/quarantine/slicer/nightly/build/lib/Slicer-4.5/cli-modules/FiberTractMeasurements --outputfile /projects/saba/SCZsubtype_classification_project/file_FibersHierarchy2.csv --inputdirectory /projects/saba/SCZsubtype_classification_project/wma_output_new/ApplyAtlasToNewSubjects/ClusterByHemisphere/S015/tracts_commissural/ --fiberHierarchy /projects/saba/SCZsubtype_classification_project/wma_output_new/ApplyAtlasToNewSubjects/ClusterByHemisphere/S015/tracts_commissural/clustered_tracts_mod2.mrml#vtkMRMLModelHierarchyNode1 -i Fibers_Hierarchy --separator Tab
 ```
+* Please note these commands must be edited for your location of Slicer and your data.
