@@ -25,7 +25,7 @@ $cli --inputtype Fibers_File_Folder --inputdirectory $inputdir --outputfile $out
 ```
 /opt/quarantine/slicer/nightly/build/lib/Slicer-4.5/cli-modules/FiberTractMeasurements --outputfile /projects/saba/SCZsubtype_classification_project/file_FibersHierarchy2.csv --inputdirectory /projects/saba/SCZsubtype_classification_project/wma_output_new/ApplyAtlasToNewSubjects/ClusterByHemisphere/S015/tracts_commissural/ --fiberHierarchy /projects/saba/SCZsubtype_classification_project/wma_output_new/ApplyAtlasToNewSubjects/ClusterByHemisphere/S015/tracts_commissural/clustered_tracts_mod2.mrml#vtkMRMLModelHierarchyNode1 -i Fibers_Hierarchy --separator Tab
 ```
-* To find the node ID of the hierarchy node to use for measurement using the --fibersHierarchy parameter, you can the grep command on the mrml file to get the node ID:
+* To find the node ID of the hierarchy node to use for measurement using the --fibersHierarchy parameter, you can use the grep command on the mrml file to get the node ID:
 ``` 
 grep -i corpus_callosum ./clustered_tracts_mod2.mrml | cut -d ' ' -f 3
 ```
