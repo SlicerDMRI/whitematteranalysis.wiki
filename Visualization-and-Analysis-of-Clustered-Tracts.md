@@ -14,6 +14,7 @@ First install 3D Slicer from www.slicer.org.
 
 ### Measurement
 * The Fiber Tract Scalar Measurements module takes as input the MRML file with the hierarchy, and outputs measured values in each structure of the hierarchy. It can also simply measure all fiber files in a directory.
+* The output of the Fiber Tract Scalar Measurements module is a comma-separated or tab-separated file that can be viewed in Excel or any other spreadsheet program.
 * To measure automatically from all fiber clusters in a directory:
 ```
 cli=SLICER_SUPERBUILD_PATH/Slicer-build/lib/Slicer-4.5/cli-modules/FiberTractMeasurements
