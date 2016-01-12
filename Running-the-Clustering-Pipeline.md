@@ -70,6 +70,8 @@ registered_tractography/output_tractography/ atlas_output_l80_f10000_n2500_k400_
 
 * Extract a single cluster from all subjects, into a new directory.
 * This is useful to then run the wm_quality_control in the new directory to compare this cluster across all subjects.
+* It is also useful when you would like to measure from just this one cluster, across subjects.
+* This command prepends the subject ID to each cluster filename (subject_ID_cluster_number.vtp)
 * For example, to extract cluster 170 from all subjects, who were clustered in subdirectories of the all_subjects_clusters directory, and to output the extracted clusters into the new directory cluster_170:
 ```
 wm_extract_cluster.py 170 all_subjects_clusters cluster_170
