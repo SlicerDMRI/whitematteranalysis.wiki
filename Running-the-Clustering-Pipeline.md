@@ -57,13 +57,23 @@ registered_tractography/output_tractography/ atlas_output_l80_f10000_n2500_k400_
 **wm_cluster_from_atlas.py**
 
 * Clusters tractography for single cases according to the cluster atlas.
-* This code can (optionally) register the atlas to the subject space (-reg).
+* This code can (optionally) register the atlas to the subject space (-reg). [currently not supported]
 * This step should be run for each subject in the full dataset to be analyzed.
 
 **wm_separate_clusters_by_hemisphere.py**
 
 * If bilateral clustering was performed, run this after labeling a subject to separate clusters into right and left hemispheres.
 
+### Commands to test and access the output:
+
+**wm_extract_cluster.py**
+
+* Extract a single cluster from all subjects, into a new directory.
+* This is useful to then run the wm_quality_control in the new directory to compare this cluster across all subjects.
+* For example, to extract cluster 170 from all subjects, who were clustered in subdirectories of the all_subjects_clusters directory, and to output the extracted clusters into the new directory cluster_170:
+```
+wm_extract_cluster.py 170 all_subjects_clusters cluster_170
+```
 Additional command: **wm_cluster_subject.py** 
 	
 * Clusters tractography from a single subject
