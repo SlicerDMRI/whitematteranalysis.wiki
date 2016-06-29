@@ -43,7 +43,7 @@ grep -i corpus_callosum ./clustered_tracts_mod2.mrml | cut -d ' ' -f 3
 * Load each subject-specific structural volume.
 * Apply and harden each subject transform to subject-specific volumes in Slicer (see [Transforms Module documentation](http://wiki.slicer.org/slicerWiki/index.php/Documentation/Nightly/Modules/Transforms))
 
-## To create an average brain volume:
+#### To create an average brain volume:
 * Open the `Cast Scalar Volume` module in Slicer.
 * Select the first subject volume as input.
 * Under `Output Volume`, select `Create New Volume As...`, and enter `Atlas Average`
