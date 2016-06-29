@@ -36,3 +36,22 @@ $cli --inputtype Fibers_File_Folder --inputdirectory $inputdir --outputfile $out
 grep -i corpus_callosum ./clustered_tracts_mod2.mrml | cut -d ' ' -f 3
 ```
 * Please note these commands must be edited for your location of Slicer and your data.
+
+### Creation and visualization of atlas image data
+
+* Load all affine and non-rigid transforms (in ITK format) from the groupwise registration (`wm_registermultisubject_faster.py` step).
+* Load each subject-specific structural volume.
+* Apply and harden each subject transform to subject-specific volumes in Slicer (see [Transforms Module documentation](http://wiki.slicer.org/slicerWiki/index.php/Documentation/Nightly/Modules/Transforms))
+
+* To create an average brain volume:
+** Open the `Cast Scalar Volume` module in Slicer.
+** Select the first subject volume as input.
+** Under `Output Volume`, select `Create New Volume As...`, and enter `Atlas Average`
+** For `Output Type`, select `Double`.
+** Click `Apply`.
+** Open the `Simple Filters` Slicer module (note: requires SimpleITK, which is available by default in release and nightly builds, but may not be available if your Slicer was built from source).
+** For the first `Input Volume` selector, choose the *second* subject volume.
+** For the second `Input Volume` selector, choose `Atlas Average`.
+** For the `Output Volume` selector, choose `Atlas Average`.
+** Click `Apply`.
+** Now select the third subject volume with the first `Input Volume` selector, and `Apply`; select the forth subject volume, `Apply`, etc. Continue until all subject volumes have been added.
