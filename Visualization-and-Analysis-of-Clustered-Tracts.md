@@ -39,7 +39,8 @@ grep -i corpus_callosum ./clustered_tracts_mod2.mrml | cut -d ' ' -f 3
 
 ### Creation and visualization of atlas image data
 
-* This step can provide a sum image (proportional to group average image) for visualization of the group atlas space.
+* This step can provide a sum image (proportional to group average image) in the group atlas space.
+* This is useful for visualizing atlas tracts with images, for publications and for anatomical reference when creating tract hierarchies.
 * Only images in each subject's DWI/DTI space should be used (such as FA or b0/baseline images).
 * Load all affine and non-rigid transforms (in ITK format) from the groupwise tractography registration (`wm_registermultisubject_faster.py` step).
 * Load each subject-specific structural volume (either FA or baseline).
