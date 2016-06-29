@@ -39,8 +39,10 @@ grep -i corpus_callosum ./clustered_tracts_mod2.mrml | cut -d ' ' -f 3
 
 ### Creation and visualization of atlas image data
 
-* Load all affine and non-rigid transforms (in ITK format) from the groupwise registration (`wm_registermultisubject_faster.py` step).
-* Load each subject-specific structural volume.
+* This step can provide a sum image (proportional to group average image) for visualization of the group atlas space.
+* Only images in each subject's DWI/DTI space should be used (such as FA or b0/baseline images).
+* Load all affine and non-rigid transforms (in ITK format) from the groupwise tractography registration (`wm_registermultisubject_faster.py` step).
+* Load each subject-specific structural volume (either FA or baseline).
 * Apply and harden each subject transform to subject-specific volumes in Slicer (see [Transforms Module documentation](http://wiki.slicer.org/slicerWiki/index.php/Documentation/Nightly/Modules/Transforms))
 
 #### To create an average brain volume:
