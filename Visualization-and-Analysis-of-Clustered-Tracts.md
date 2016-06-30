@@ -37,6 +37,16 @@ grep -i corpus_callosum ./clustered_tracts_mod2.mrml | cut -d ' ' -f 3
 ```
 * Please note these commands must be edited for your location of Slicer and your data.
 
+### Data quality control
+* To ensure all measurements have the same header (same variables measured) and to test subject clustering success and report possible outliers:
+```
+wm_quality_control_cluster_measurements.py measurement_directory
+```
+* At this stage, any datasets failing the clustering pipeline can be detected. For less strict outlier detection:
+```
+wm_quality_control_cluster_measurements.py measurement_directory -outlier_std 3
+```
+
 ### Data export
 * To export data measured by Slicer into one Excel-readable file containing data from all subjects:
 
