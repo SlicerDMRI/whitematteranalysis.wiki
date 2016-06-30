@@ -37,6 +37,11 @@ grep -i corpus_callosum ./clustered_tracts_mod2.mrml | cut -d ' ' -f 3
 ```
 * Please note these commands must be edited for your location of Slicer and your data.
 
+### Data export
+* To export data measured by Slicer into one Excel-readable file containing data from all subjects:
+```
+wm_statistics_export_data.py measurement_directory subject_IDs.xlsx output.txt -m tensor1.FractionalAnisotropy tensor1.Trace```
+
 ### Creation and visualization of atlas image data
 
 * This step can provide a sum image (proportional to group average image) in the group atlas space.
