@@ -38,6 +38,10 @@ grep -i corpus_callosum ./clustered_tracts_mod2.mrml | cut -d ' ' -f 3
 ```
 * Please note these commands must be edited for your location of Slicer and your data.
 
+* Slicer4 Fiber Bundle Selection and Scalar Measurements Tutorial: https://www.slicer.org/slicerWiki/index.php/Documentation/4.5/Training#Fiber_Bundle_Selection_and_Scalar_Measurements
+* Tractography selection and measurements in command line interface (CLI) mode: http://slicerdmri.github.io/docs/tutorials/CLITutorial.pdf
+* Usage from CLI with whitematteranalysis: https://github.com/SlicerDMRI/whitematteranalysis/wiki/Visualization-and-Analysis-of-Clustered-Tracts
+
 ### Data quality control
 * To ensure all measurements have the same header (same variables measured) and to test subject clustering success and report possible outliers:
 ```
