@@ -20,7 +20,7 @@ wm_quality_control_tractography.py input_tractography/ qc_output/
 ```
 
 ### Commands to create a cluster atlas
-**wm_registermultisubject_faster.py**
+**wm_register_multisubject_faster.py**
 
 * Runs a multisubject unbiased group registration of tractography. 
 * This is used before clustering the atlas and is typically used on the control subject data.
