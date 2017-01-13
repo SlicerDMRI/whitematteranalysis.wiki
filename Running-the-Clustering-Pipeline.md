@@ -86,16 +86,20 @@ Please see instructions for **data analysis and visualization** here:
 https://github.com/ljod/whitematteranalysis/wiki/Visualization-and-Analysis-of-Clustered-Tracts
 
 ### Commands to do endpoint analysis:
+The endpoint analysis allows users to find fiber clusters according to its endpoints. This needs the users to provide information about the brain parcellation, such as freesurfer cortical parcellation and fMRI functional areas, as format of label map. The method will compare the cluster's endpoints to each region in the label map and then identify the clusters that are robustly connected to a region-of-interest across multiple subjects.
+   
 **wm_harden_transform.py**
-* Transform fiber clusters from the atlas space to DWI space to compare with anatomical parcellation, e.g. freesurfer parcellation. This requires freesurfer parcellation has been registered to DWI data. 
-* Multiple transforms may be needed if both affine and nonrigid registrations were done when generating the atlas.
+* Transform fiber clusters from the atlas space to DWI space, where we compare the endpoints and the brain regions.
+* This requires that the label map has been registered to DWI data. For example of the freesurfer, the parcellation need to be conducted using the T1/T2 that have been aligned to the DWI data. 
+* Multiple transforms may be needed if both affine and nonrigid registrations were done when generating the atlas. 
+* -i needs to be specified for inversed transform if using the transform files (XX.tfm) generated from the group registration.
 ```
 wm_extract_cluster.py subject_cluster_folder output_transformed_cluster_folder -t registered_tractography/output_tractography/itk_txform_SUBID.tfm -i
 ```
 
 **wm_measure_endpoint_overlap.py**
 
-* Computes overlap of each fiber cluster's endpoints to regions in the label map. 
+* Computes overlap of each fiber cluster's endpoints to the regions in the label map. This will give a percentage per cluster per region, which shows how many endpoints of the cluster touch the region. 
 * This can measure multiple subjects at the same time.
 
 ```
@@ -104,8 +108,11 @@ wm_measure_endpoint_overlap.py all_subject_fiber_clusters_folder all_subject_lab
 
 **wm_extract_clusters_by_endpoints.py**
 
-* Extract fiber clusters that connect to a region-of-interest in the label map.
-* This will generate mrml files to view the extracted clusters for each subject, if -fc_folder was specified. 
+* Extract fiber clusters that connect to a region-of-interest.
+* First, you need to define a percentage threshold (-p) to decide if a cluster connects the region-of-interest. For example, cluster C has 10% endpoints connect to the region-of-interest R; if the percentage threshold is 20%, C and R will be considered as disconnected. 
+* Then, you need to define a subject number threshold (-s) to decide if a cluster connects the region-of-interest robustly across multiple subjects. For example, for a dataset of 50 subjects, cluster C connects to the region R in 45 subjects under the percentage threshold 20%; if the subject number threshold is 48, C and R will be considered as disconnected in the population.
+* The output will be the clusters that pass the two thresholds.  
+* The script will generate mrml files to view the extracted clusters for each subject, if -fc_folder was specified. 
 
 ```
 wm_extract_clusters_by_endpoints.py output_measurement_result_folder -p PERCENTAGE_THRESHOLD -s SUBJECT_NUMBER_THRESHOLD -fc_folder FIBER_CLUSTER_FOLDER
