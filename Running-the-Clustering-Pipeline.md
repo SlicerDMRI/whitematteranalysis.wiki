@@ -85,6 +85,34 @@ Additional command: **wm_cluster_subject.py**
 Please see instructions for **data analysis and visualization** here:
 https://github.com/ljod/whitematteranalysis/wiki/Visualization-and-Analysis-of-Clustered-Tracts
 
+### Commands to do endpoint analysis:
+**wm_harden_transform.py**
+* Transform fiber clusters from the atlas space to DWI space to compare with anatomical parcellation, e.g. freesurfer parcellation. This requires freesurfer parcellation has been registered to DWI data. 
+* Multiple transforms may be needed if both affine and nonrigid registrations were done when generating the atlas.
+```
+wm_extract_cluster.py subject_cluster_folder output_transformed_cluster_folder -t registered_tractography/output_tractography/itk_txform_SUBID.tfm -i
+```
+
+**wm_measure_endpoint_overlap.py**
+
+* Computes overlap of each fiber cluster's endpoints to regions in the label map. 
+* This can measure multiple subjects at the same time.
+
+```
+wm_measure_endpoint_overlap.py all_subject_fiber_clusters_folder all_subject_label_map_folder output_measurement_result_folder path_to_FiberEndPointFromLabelMap
+```
+
+**wm_extract_clusters_by_endpoints.py**
+
+* Extract fiber clusters that connect to a region-of-interest in the label map.
+* This will generate mrml files to view the extracted clusters for each subject, if -fc_folder was specified. 
+
+```
+wm_extract_clusters_by_endpoints.py output_measurement_result_folder -p PERCENTAGE_THRESHOLD -s SUBJECT_NUMBER_THRESHOLD -fc_folder FIBER_CLUSTER_FOLDER
+
+```
+
+
 ## Help
 
 * Test input data to try running the commands can be found within the test directory:
