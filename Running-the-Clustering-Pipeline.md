@@ -24,7 +24,7 @@ wm_quality_control_tractography.py input_tractography/ qc_output/
 
 * Runs a multisubject unbiased group registration of tractography. 
 * This is used before clustering the atlas and is typically used on the control subject data.
-* This command can run affine or nonrigid (b-spline) registration (affine should be run first).
+* This command can run affine or nonrigid (b-spline) registration (affine should be run first and use its results as nonrigid input).
 * Command options include -l (minimum length) option and the -f (fibers per subject).
 * The number of processors used should be less than or equal to the number of subjects, because at each iteration the method multiprocesses over subjects. For 5 subjects it's good to use 5 processors, while for 100 subjects it's good to use a number of processors that can evenly divide the 100 subjects such as 10 or 20.
 * Example command to use 12 processors (this is a good number if there are 12 subjects being registered):
