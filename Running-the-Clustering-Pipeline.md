@@ -95,7 +95,7 @@ The endpoint analysis allows users to find fiber clusters according to its endpo
 * Multiple transforms may be needed if both affine and nonrigid registrations were conducted when generating the atlas (if this is the case, be sure to work backward by first applying the nonrigid transform followed by the affine transform). 
 * -i needs to be specified for inversed transform if using the transform files (XX.tfm) generated from the group registration.
 ```
-wm_extract_cluster.py subject_cluster_folder output_transformed_cluster_folder -t registered_tractography/output_tractography/itk_txform_SUBID.tfm -i
+wm_harden_transform.py subject_cluster_folder output_transformed_cluster_folder -t registered_tractography/output_tractography/itk_txform_SUBID.tfm -i
 ```
 
 **wm_measure_endpoint_overlap.py**
