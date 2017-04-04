@@ -27,7 +27,7 @@ These commands can help extract and visualize a single cluster across multiple s
 wm_extract_cluster.py 170 all_subjects_clusters cluster_170
 ```
 
-**wm_create_mrml_file.py*
+**wm_create_mrml_file.py**
 * Create a mrml file that includes all polydata files in the input directory, for easy loading into the Slicer scene.
 * This file automatically loads tractography as fiber bundles in Slicer, with unique colors.
 * This is helpful for viewing one cluster across subjects, or for any other application where viewing a directory of tractography is needed.
