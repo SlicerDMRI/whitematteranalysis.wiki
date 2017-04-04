@@ -24,7 +24,7 @@ wm_quality_control_tractography.py input_tractography/ qc_output/
 
 * Runs a multisubject unbiased group registration of tractography. 
 * This is used before clustering the atlas and is typically used on the control subject data.
-* This command can run affine or nonrigid (b-spline) registration (always run affine first, running nonrigid afterwards with the affine output as input will often produce the best results but is not essential).
+* This command can run affine or nonrigid (b-spline) registration. (Always run affine first. Running nonrigid afterwards with the affine output as input will often produce the best results but is not essential.)
 * Command options include -l (minimum length) option and the -f (fibers per subject).
 * The number of processors used should be less than or equal to the number of subjects, because at each iteration the method multiprocesses over subjects. For 5 subjects it's good to use 5 processors, while for 100 subjects it's good to use a number of processors that can evenly divide the 100 subjects such as 10 or 20.
 * Example command to use 12 processors (this is a good number if there are 12 subjects being registered):
@@ -53,7 +53,7 @@ registered_tractography/output_tractography/ atlas_output_l80_f10000_n2500_k400_
 **wm_register_to_atlas_new.py**
 * This code registers a single subject to the registration_atlas.vtk that was created by multisubject registration.
 * This should be run before clustering from the atlas (unless you want the output in subject space--in that case, see below -reg parameter).
-* This command can run affine or nonrigid (b-spline) registration (always run affine first, running nonrigid afterwards with the affine output as input will often produce the best results but is not essential).
+* This command can run affine or nonrigid (b-spline) registration. (Always run affine first. Running nonrigid afterwards with the affine output as input will often produce the best results but is not essential.) 
 
 **wm_cluster_from_atlas.py**
 
@@ -90,10 +90,11 @@ https://github.com/ljod/whitematteranalysis/wiki/Visualization-and-Analysis-of-C
 The endpoint analysis allows users to find fiber clusters according to its endpoints. This needs the users to provide information about the brain parcellation, such as freesurfer cortical parcellation and fMRI functional areas, as format of label map. The method will compare the cluster's endpoints to each region in the label map and then identify the clusters that are robustly connected to a region-of-interest across multiple subjects.
    
 **wm_harden_transform.py**
-* Transform fiber clusters from the atlas space to DWI space, where you compare the endpoints and the brain regions.
-* This requires that the label map has been registered to DWI data. For example of the freesurfer, the parcellation need to be conducted using the T1/T2 that have been aligned to the DWI data. 
-* Multiple transforms may be needed if both affine and nonrigid registrations were conducted when generating the atlas (if this is the case, be sure to work backward by first applying the nonrigid transform followed by the affine transform). 
-* -i needs to be specified for inversed transform if using the transform files (XX.tfm) generated from the group registration.
+* This script will apply a transform in itk format to a vtk polydata (tractography) file.
+* Use this command to transform fiber clusters from the atlas space to DWI space (individual subject space), to then be able to compare the fiber tract endpoints with subject-specific brain regions.
+* This requires that the label map defining the brain regions has been registered to the DWI data. For example if using Freesurfer, the parcellation and its corresponding T1/T2 must be aligned to the DWI data. 
+* To transform fiber clusters to subject space, multiple transforms may be needed if both affine and nonrigid registrations were conducted when generating the atlas. (If this is the case, be sure to work backward by first applying the inverse of the nonrigid transform followed by the inverse of the affine transform.) 
+* -i needs to be specified for inverse transform to invert the transform files (XX.tfm) generated from the atlas registration. (Note these transforms registered the individual subject data into atlas space, so to reverse the process the inverse transforms are needed.)
 ```
 wm_harden_transform.py subject_cluster_folder output_transformed_cluster_folder -t registered_tractography/output_tractography/itk_txform_SUBID.tfm -i
 ```
