@@ -70,23 +70,6 @@ In this step, a subject is first registered to the atlas. Note that if the subje
 
 * If bilateral clustering was performed, run this after labeling a subject to separate clusters into right and left hemispheres.
 
-### Commands to test and access the output:
-
-**wm_extract_cluster.py**
-
-* Extract a single cluster from all subjects, into a new directory.
-* This is useful to then run the wm_quality_control in the new directory to compare this cluster across all subjects.
-* It is also useful when you would like to measure from just this one cluster, across subjects.
-* This command prepends the subject ID to each cluster filename (subject_ID_cluster_number.vtp)
-* For example, to extract cluster 170 from all subjects, who were clustered in subdirectories of the all_subjects_clusters directory, and to output the extracted clusters into the new directory cluster_170:
-```
-wm_extract_cluster.py 170 all_subjects_clusters cluster_170
-```
-Additional command: **wm_cluster_subject.py** 
-	
-* Clusters tractography from a single subject
-* This is not commonly used.  It is generally used for experimenting with one subject.
-
 
 Please see instructions for **data analysis and visualization** here:
 https://github.com/ljod/whitematteranalysis/wiki/Visualization-and-Analysis-of-Clustered-Tracts
