@@ -20,10 +20,12 @@ wm_quality_control_tractography.py input_tractography/ qc_output/
 ```
 
 ### Commands to create a cluster atlas
+The following steps create a model of common white matter structures in a population. Registration and clustering use random fiber samples to enable analysis of relatively large datasets. The final output is a fiber cluster atlas. This atlas model can then be applied to cluster all fibers from individual datasets for further quantitative and/or visual analyses.
+
 **wm_register_multisubject_faster.py**
 
 * Runs a multisubject unbiased group registration of tractography. 
-* This is used before clustering the atlas and is typically used on the control subject data.
+* This is used before clustering the atlas and can be used on all data (for a large multi-subject atlas), on selected control data, or on representative data from the population (e.g. controls and/or patient datasets evenly distributed over the age range or selected using other criteria for the study).
 * This command can run affine or nonrigid (b-spline) registration. (Always run affine first. Running nonrigid afterwards with the affine output as input will often produce the best results but is not essential.)
 * Command options include -l (minimum length) option and the -f (fibers per subject).
 * The number of processors used should be less than or equal to the number of subjects, because at each iteration the method multiprocesses over subjects. For 5 subjects it's good to use 5 processors, while for 100 subjects it's good to use a number of processors that can evenly divide the 100 subjects such as 10 or 20.
