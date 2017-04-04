@@ -53,6 +53,7 @@ registered_tractography/output_tractography/ atlas_output_l80_f10000_n2500_k400_
 ```
 
 ### Commands to apply the atlas to a new subject
+In this step, a subject is first registered to the atlas. Note that if the subject was already registered as part of a group (if all subjects were used in the atlas) then it does not need to be registered again. After ensuring the subject data is in the atlas coordinate system, then all input fibers from the subject are clustered according to the atlas.
 
 **wm_register_to_atlas_new.py**
 * This code registers a single subject to the registration_atlas.vtk that was created by multisubject registration.
