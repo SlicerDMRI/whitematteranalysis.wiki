@@ -8,11 +8,12 @@ wm_NAME_OF_SCRIPT.py --help
 The output file(s) will be created in the output directory you specify. The output directory you specify will be created for you if it does not exist.
 
 ### Initial data quality control
+This step is important to check that all subjects' tractography data has been created the same way (same data stored), that the gradient directions in the input DWI files that produced the tractography were okay (visual inspection of tract anatomy to verify correct appearance), and that in general the tractography dataset is ready to proceed to the next step. In addition, this command is useful to visually and quantitatively inspect any directory of tractography, such as the output from creating a cluster atlas.
 
 **wm_quality_control_tractography.py**
 
 * First step in the pipeline to check tractography files for errors.
-* Outputs rendered images of each subject and information about fiber length distributions.
+* Outputs rendered images of each subject (each tractography file in input directory) and information about fiber length distributions and data fields stored along the tracts.
 * Input fiber tracts must be in vtkPolyData format, in either .vtk or .vtp files.
 * Example command to perform quality control on all files in the input_tractography directory:
 ```
@@ -43,9 +44,10 @@ wm_register_multisubject_faster.py -l 20 -j 12 -f 20000
 * With multi-fiber tractography data, the number of clusters can range from 400 to over 1000, depending on how finely the white matter is to be divided. Try for example 400 and 650, and inspect the output to see which clustering is better for your analysis purposes.
 * The number of fibers per subject is an important parameter. Try for a total of at least 100,000-200,000 fibers total across subjects, or more if outlier removal iterations are to be used. (So for example, with 10 subjects, if each subject has 10,000 fibers sampled as input, then there is a total of 100,000 fibers. If 500 clusters are requested, then on average each subject can contribute 20 fibers to each cluster.)
 * Check the output pdf: subjects_per_cluster_hist.pdf. This is the histogram of how many subjects are present in each cluster. If the parameters have been set reasonably, most clusters will contain fibers from all subjects.
-* Example command, where length 80mm is for UKF two-tensor tractography in adults (try e.g. 40mm for single tensor tracts, which are shorter overall).
+* We recommend visualizing the output clusters using the tractography quality control command wm_quality_control_tractography.py.
+* Example clustering command, where length 40-80mm is reasonable for UKF two-tensor tractography in adults (try 40mm or lower for single tensor tracts, which are shorter overall).
 ```
-wm_cluster_atlas.py -l 80 -f 10000 
+wm_cluster_atlas.py -l 40 -f 10000 
 -nystrom_sample 2500 -k 400 -j 6 
 registered_tractography/output_tractography/ atlas_output_l80_f10000_n2500_k400_j6/
 ```
