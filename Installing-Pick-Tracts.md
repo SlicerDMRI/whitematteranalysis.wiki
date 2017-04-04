@@ -1,5 +1,7 @@
 # Pick Tracts Slicer 4 Module
 
+[Deprecated] Please use the drag-and-drop interface of the Models module in Slicer to create tract hierarchies instead.
+
 This module allows the user to name and group tract clusters. The output is a text file that organizes the atlas clusters into anatomical groups (white matter regions) of interest. This file is used for analysis and visualization of the regions.
 
 NOTE: Currently this module does not export into MRML fiber bundle hierarchy format, which allows measurement of grouped and labeled clusters using the Fiber Tract Measurements Module. The current recommendation is to use the drag-and-drop interface of the Models module in Slicer to create this MRML file, rather than using Pick Tracts. See here: https://github.com/ljod/whitematteranalysis/wiki/Visualization-and-Analysis-of-Clustered-Tracts
