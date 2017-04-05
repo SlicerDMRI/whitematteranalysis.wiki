@@ -5,6 +5,7 @@ The commands for running the clustering pipeline are listed below in bold text w
 ```
 wm_NAME_OF_SCRIPT.py --help
 ```
+
 The output file(s) will be created in the output directory you specify. The output directory you specify will be created for you if it does not exist.
 
 ### Initial data quality control
@@ -31,11 +32,11 @@ The following steps create a model of common white matter structures in a popula
 * Command options include -l (minimum length) option and the -f (fibers per subject).
 * The number of processors used should be less than or equal to the number of subjects, because at each iteration the method multiprocesses over subjects. For 5 subjects it's good to use 5 processors, while for 100 subjects it's good to use a number of processors that can evenly divide the 100 subjects such as 10 or 20.
 * Example command to use 12 processors (this is a good number if there are 12 subjects being registered):
-
 ```
 wm_register_multisubject_faster.py -l 20 -j 12 -f 20000 
 -midsag_symmetric -mode affine input_tractography/ registered_tractography/
 ```
+
 **wm_cluster_atlas.py**
 
 * Runs clustering of tractography for multiple subjects to create an atlas.  Clusters can be viewed in Slicer following this step.
@@ -49,27 +50,51 @@ wm_register_multisubject_faster.py -l 20 -j 12 -f 20000
 ```
 wm_cluster_atlas.py -l 40 -f 10000 
 -nystrom_sample 2500 -k 400 -j 6 
-registered_tractography/output_tractography/ atlas_output_l80_f10000_n2500_k400_j6/
+registered_tractography/output_tractography/ atlas_output/
 ```
 
 ### Commands to apply the atlas to a new subject
 In this step, a subject is first registered to the atlas. Note that if the subject was already registered as part of a group (if all subjects were used in the atlas) then it does not need to be registered again. After ensuring the subject data is in the atlas coordinate system, then all input fibers from the subject are clustered according to the atlas.
 
 **wm_register_to_atlas_new.py**
+
 * This code registers a single subject to the registration_atlas.vtk that was created by multisubject registration.
 * This should be run before clustering from the atlas (unless you want the output in subject space--in that case, see below -reg parameter).
-* This command can run affine or nonrigid (b-spline) registration. (Always run affine first. Running nonrigid afterwards with the affine output as input will often produce the best results but is not essential.) 
+* This command can run affine or nonrigid (b-spline) registration. (Always run affine first. Running nonrigid afterwards with the affine output as input will often produce the best results but is not essential.)
+```
+wm_register_to_atlas_new.py -l 20 -mode affine 
+path_to_input_vtk groupwise_registraion_directory/registration_atlas.vtk registered_subject_output/  
+```
 
 **wm_cluster_from_atlas.py**
 
 * Clusters tractography for single cases according to the cluster atlas.
 * This code can (optionally) register the atlas to the subject space (-reg). [currently not supported]
 * This step should be run for each subject in the full dataset to be analyzed.
+```
+wm_cluster_from_atlas.py -j 4 -l 40 
+registered_subject_output/subject.vtk atlas_output/iteration_00002/initial_clusters/ subject_cluster_output/
+```
+
+**wm_cluster_remove_outliers.py**
+
+* Removes outliers in a subject dataset that was clustered from a cluster atlas.
+* This script uses the atlas to identifies and remove outliers in each cluster
+of the subject. The atlas must be the same one used to cluster the subject
+dataset.
+```
+wm_cluster_remove_outliers.py 
+subject_cluster_output/ atlas_output/iteration_00002/initial_clusters/  subject_cluster_outlier_removed_output/
+```
 
 **wm_separate_clusters_by_hemisphere.py**
 
-* If bilateral clustering was performed, run this after labeling a subject to separate clusters into right and left hemispheres.
-
+* If bilateral clustering was performed, run this after labeling a subject to separate each cluster into left/right/commissural tracts according to the percentage of each fiber.
+* The output is three directories of fiber bundles according to left hemisphere, right hemisphere, and commissural tracts. Also copies any Slicer MRML scene file that is given as input into the three separate directories.
+```
+wm_separate_clusters_by_hemisphere.py -pthresh 0.6 -atlasMRML atlas_output/iteration_00002/initial_clusters/clustered_tracts_display_100_percent.mrml 
+subject_cluster_outlier_removed_output/ subject_cluster_separated_output/ 
+```
 
 Please see instructions for **data analysis and visualization** here:
 https://github.com/ljod/whitematteranalysis/wiki/Visualization-and-Analysis-of-Clustered-Tracts
