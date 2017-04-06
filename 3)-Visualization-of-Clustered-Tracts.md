@@ -1,4 +1,7 @@
-First install 3D Slicer from www.slicer.org.
+First install 3D Slicer from www.slicer.org and SlicerDMRI from http://dmri.slicer.org
+
+Please read diffusion MRI analysis tutorial for instructions of software installation:
+https://github.com/SlicerDMRI/slicerdmri.github.io/blob/master/docs/tutorials/DiffusionMRIanalysis.pdf
 
 ### Visualization
 * Load output clustered_tracts.mrml file into Slicer. This will load all clusters into the scene.
