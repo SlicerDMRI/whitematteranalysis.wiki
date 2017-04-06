@@ -4,13 +4,16 @@ Please read diffusion MRI analysis tutorial for instructions of software install
 https://github.com/SlicerDMRI/slicerdmri.github.io/blob/master/docs/tutorials/DiffusionMRIanalysis.pdf
 
 ### Visualization
-* Load output clustered_tracts.mrml file into Slicer. This will load all clusters into the scene.
-* The output clusters are vtkPolyData format and could be viewed with other programs that support vtk.
-* The percentage of each fiber bundle (cluster) that is visible is controlled by the SubsamplingRatio in the MRML file. If you would like to change this for all tracts at once, the easiest way is to edit the MRML file in a text editor. (Note: the total number of fibers displayed is calculated according to the parameter -mrml_fibers SHOWNFIBERSINSLICER of wm_cluster_atlas.py. This is used to determine an appropriate SubsamplingRatio.)
+* Load output clustered_tracts.mrml file into Slicer. This will load all clusters into the scene and display a percentage of the fibers in each cluster.
+* To view 100% of the fibers in all clusters (can be slow depending on the number of fibers clustered), load clustered_tracts_display_100_percent.mrml into Slicer.
+* Use the 3D Slicer Models module (click "include fibers") to conveniently view clusters.
+* Use the 3D Slicer Tractography Display module to change how individual clusters are displayed (e.g. color by fiber orientation or increase the percentage of fibers displayed).
 * Another complementary and useful way to visualize atlas clusters is by running wm_quality_control_tractography.py on the atlas output directory to create html pages displaying all clusters.
+* The percentage of each fiber bundle (cluster) that is visible in 3D Slicer is controlled by the SubsamplingRatio in the MRML file. If you would like to change this for all tracts at once, the easiest way is to edit the MRML file in a text editor. (Note: the total number of fibers displayed in clustered_tracts.mrml is calculated according to the parameter -mrml_fibers SHOWNFIBERSINSLICER of wm_cluster_atlas.py. This is used to determine an appropriate SubsamplingRatio.)
+* The output clusters are vtkPolyData format and could be viewed with other programs that support vtk.
 
 ### Organization/Labeling
-* To easily turn on and off and view clusters, use the Models module in Slicer.
+* To easily turn on and off all clusters and view individual clusters, use the Models module in Slicer.
 * Click "include fibers" to see tracts in the interface.
 * Organize and group atlas clusters into regions of interest for your study in the Models module by creating a hierarchy.
 * The hierarchy allows measurement from multiple clusters together (e.g. the clusters in the anterior part of the corpus callosum).
@@ -62,4 +65,4 @@ wm_create_mrml_file.py tract_directory/
 * For the second `Input Volume` selector, choose `Atlas Average`.
 * For the `Output Volume` selector, choose `Atlas Average`.
 * Click `Apply`.
-* Now select the third subject volume with the first `Input Volume` selector, and `Apply`; select the forth subject volume, `Apply`, etc. Continue until all subject volumes have been added.
+* Now select the third subject volume with the first `Input Volume` selector, and `Apply`; select the fourth subject volume, `Apply`, etc. Continue until all subject volumes have been added.
