@@ -96,6 +96,21 @@ wm_separate_clusters_by_hemisphere.py -pthresh 0.6 -atlasMRML atlas_output/itera
 subject_cluster_outlier_removed_output/ subject_cluster_separated_output/ 
 ```
 
+### Commands to do fiber clustering result quality control
+
+**wm_quality_control_tractography.py**
+* This is the same quality control script as in the initial data quality control.
+* Randomly several (two or more or all) subjects' fiber clustering results and run this script to check if the obtained subject-specify clusters are visually similar to the atlas clusters. 
+
+**wm_quality_control_after_clustering.py**
+* This step is do quality control of fiber clustering results across multiple subjects. 
+* This checks that, given the obtained atlas, if the total numbers of fiber clusters across subjects are the same. 
+* Make sure that the fiber clustering results from all subjects are stored in one folder, making one subdirectory corresponding to one subject.
+```
+wm_quality_control_after_clustering.py directory_of_fiber_clusters_from_all_subjects/ qc_output/
+```
+
+
 Please see instructions for **data analysis and visualization** here:
 https://github.com/ljod/whitematteranalysis/wiki/Visualization-and-Analysis-of-Clustered-Tracts
 
