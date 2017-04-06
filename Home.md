@@ -1,10 +1,10 @@
-White Matter Analysis (WMA) provides clustering and tractography analysis tools. For an overview of how to start working with WMA, start here: https://github.com/ljod/whitematteranalysis/wiki/Running-the-Clustering-Pipeline
+White Matter Analysis (WMA) provides clustering and tractography analysis tools. For an overview of how to start working with WMA, start here: https://github.com/SlicerDMRI/whitematteranalysis/wiki/2)-Running-the-Clustering-Pipeline
 
 WMA implements algorithms from publications listed here: http://projects.iq.harvard.edu/whitematteranalysis/publications
 
 Also see the main github page here: https://github.com/SlicerDMRI/whitematteranalysis
 
 ## Documentation
-* Input and output file formats: https://github.com/ljod/whitematteranalysis/wiki/Inputs-and-Outputs
-* Using the clustering: https://github.com/ljod/whitematteranalysis/wiki/Running-the-Clustering-Pipeline
-* Interacting with output in Slicer4: https://github.com/ljod/whitematteranalysis/wiki/Visualization-and-Analysis-of-Clustered-Tracts
+* Input and output file formats: https://github.com/SlicerDMRI/whitematteranalysis/wiki/1)-Inputs-and-Outputs
+* Using the clustering: https://github.com/SlicerDMRI/whitematteranalysis/wiki/2)-Running-the-Clustering-Pipeline
+* Interacting with output in 3D Slicer: https://github.com/SlicerDMRI/whitematteranalysis/wiki/3)-Visualization-of-Clustered-Tracts
