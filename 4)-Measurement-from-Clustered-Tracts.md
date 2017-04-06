@@ -1,4 +1,9 @@
-### Measurement
+### Measurement from all subjects
+* In order to measure from all individual clusters across all subjects, use this command.
+* wm_measure_all_subjects.py
+
+### Measurement using a fiber hierarchy
+* In order to measure using a fiber hierarchy, which allows grouping of clusters according to anatomical criteria for a study, it is currently necessary to measure from each subject individually. This can be done on the command line using the Slicer Fiber Tract Scalar Measurements module as follows.
 * The Fiber Tract Scalar Measurements module takes as input the MRML file with the hierarchy, and outputs measured values in each structure of the hierarchy. It can also simply measure all fiber files in a directory.
 * The output of the Fiber Tract Scalar Measurements module is a comma-separated or tab-separated file that can be viewed in Excel or any other spreadsheet program.
 * To measure automatically from all fiber clusters in a directory:
