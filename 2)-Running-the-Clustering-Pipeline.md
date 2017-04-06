@@ -44,6 +44,7 @@ wm_register_multisubject_faster.py -l 20 -j 12 -f 20000
 * The parameters used will affect the overall run time and depend on the fiber length distribution, number of fibers per subject, and total number of fibers in the whole population. You can find this information using the quality control script.
 * With multi-fiber tractography data, the number of clusters can range from 400 to over 1000, depending on how finely the white matter is to be divided. Try for example 400 and 650, and inspect the output to see which clustering is better for your analysis purposes.
 * The number of fibers per subject is an important parameter. Try for a total of at least 100,000-200,000 fibers total across subjects, or more if outlier removal iterations are to be used. (So for example, with 10 subjects, if each subject has 10,000 fibers sampled as input, then there is a total of 100,000 fibers. If 500 clusters are requested, then on average each subject can contribute 20 fibers to each cluster.)
+* There are multiple iterations to repeat the clustering and outlier removal process. The default is three iterations. Visual inspection of the atlases produced after 0, 1, 2, etc. iterations of outlier removal should help choose which iteration works well for the particular dataset. 
 * Check the output pdf: subjects_per_cluster_hist.pdf. This is the histogram of how many subjects are present in each cluster. If the parameters have been set reasonably, most clusters will contain fibers from all subjects.
 * We recommend visualizing the output clusters using the tractography quality control command wm_quality_control_tractography.py.
 * Example clustering command, where length 40-80mm is reasonable for UKF two-tensor tractography in adults (try 40mm or lower for single tensor tracts, which are shorter overall).
@@ -79,9 +80,8 @@ registered_subject_output/subject.vtk atlas_output/iteration_00002/initial_clust
 **wm_cluster_remove_outliers.py**
 
 * Removes outliers in a subject dataset that was clustered from a cluster atlas.
-* This script uses the atlas to identifies and remove outliers in each cluster
-of the subject. The atlas must be the same one used to cluster the subject
-dataset.
+* This script uses the atlas to identifies and remove outliers in each cluster of the subject. The atlas must be the same one used to cluster the subject dataset.
+* This is different from the outlier removal process during the atlas generation that is done automatically by the wm_cluster_atlas.py 
 ```
 wm_cluster_remove_outliers.py 
 subject_cluster_output/ atlas_output/iteration_00002/initial_clusters/  subject_cluster_outlier_removed_output/
