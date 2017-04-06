@@ -10,8 +10,11 @@ https://github.com/SlicerDMRI/slicerdmri.github.io/blob/master/docs/tutorials/Di
 * Another complementary and useful way to visualize atlas clusters is by running wm_quality_control_tractography.py on the atlas output directory to create html pages displaying all clusters.
 
 ### Organization/Labeling
-* Organize atlas clusters into labeled regions of interest for your study in the Models module of Slicer.
+* To easily turn on and off and view clusters, use the Models module in Slicer.
 * Click "include fibers" to see tracts in the interface.
+* Organize and group atlas clusters into regions of interest for your study in the Models module by creating a hierarchy.
+* The hierarchy allows measurement from multiple clusters together (e.g. the clusters in the anterior part of the corpus callosum).
+* The hierarchy allows visualization of fiber clusters of interest in the atlas and the same clusters in individual subjects.
 * Right click or Ctrl-click to add a Hierarchy Node, and use drag and drop to add tracts into the hierarchy.
 * Save your hierarchy by saving the scene in Slicer. This will produce a MRML file.
 * (Pick Tracts is an alternative but does not yet support hierarchy creation.)
