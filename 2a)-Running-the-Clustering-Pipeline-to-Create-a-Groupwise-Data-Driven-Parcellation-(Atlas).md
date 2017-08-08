@@ -54,66 +54,11 @@ wm_cluster_atlas.py -l 40 -f 10000
 registered_tractography/output_tractography/ atlas_output/
 ```
 
-### Commands to apply the atlas to a new subject
-In this step, a subject is first registered to the atlas. Note that if the subject was already registered as part of a group (if all subjects were used in the atlas) then it does not need to be registered again. After ensuring the subject data is in the atlas coordinate system, then all input fibers from the subject are clustered according to the atlas.
-
-**wm_register_to_atlas_new.py**
-
-* This code registers a single subject to the registration_atlas.vtk that was created by multisubject registration.
-* This should be run before clustering from the atlas (unless you want the output in subject space--in that case, see below -reg parameter).
-* This command can run affine or nonrigid (b-spline) registration. (Always run affine first. Running nonrigid afterwards with the affine output as input will often produce the best results but is not essential.)
-```
-wm_register_to_atlas_new.py -l 20 -mode affine 
-path_to_input_vtk groupwise_registraion_directory/registration_atlas.vtk registered_subject_output/  
-```
-
-**wm_cluster_from_atlas.py**
-
-* Clusters tractography for single cases according to the cluster atlas.
-* This code can (optionally) register the atlas to the subject space (-reg). [currently not supported]
-* This step should be run for each subject in the full dataset to be analyzed.
-* By default this command will cluster ALL input fibers. Analyzing ALL fibers is necessary to do a study. For a quick test, it's possible to use the -f (number of fibers) parameter to cluster a subset of the data. Otherwise avoid the -f parameter.
-* The default minimum fiber length (-l) to be clustered is 60mm. Values in the range of 40-60mm are reasonable for adult brain data. Lower values will include more shorter fibers like the uncinate and can be more appropriate for brains smaller than adult human size. 
-```
-wm_cluster_from_atlas.py -j 4 -l 40 
-registered_subject_output/subject.vtk atlas_output/iteration_00002/initial_clusters/ subject_cluster_output/
-```
-
-**wm_cluster_remove_outliers.py**
-
-* Removes outliers in a subject dataset that was clustered from a cluster atlas.
-* This script uses the atlas to identifies and remove outliers in each cluster of the subject. The atlas must be the same one used to cluster the subject dataset.
-* This is different from the outlier removal process during the atlas generation that is done automatically by the wm_cluster_atlas.py 
-* The default setting for outlier removal is 2 standard deviations from the atlas cluster. 
-```
-wm_cluster_remove_outliers.py 
-subject_cluster_output/ atlas_output/iteration_00002/initial_clusters/  subject_cluster_outlier_removed_output/
-```
-
-**wm_separate_clusters_by_hemisphere.py**
-
-* If bilateral clustering was performed, run this after labeling a subject to separate each cluster into left/right/commissural tracts according to the percentage of each fiber.
-* The output is three directories of fiber bundles according to left hemisphere, right hemisphere, and commissural tracts. Also copies any Slicer MRML scene file that is given as input into the three separate directories.
-* This command should be run on clusters that are in the atlas coordinate system (not subject space).
-```
-wm_separate_clusters_by_hemisphere.py -pthresh 0.6 -atlasMRML atlas_output/iteration_00002/initial_clusters/clustered_tracts_display_100_percent.mrml 
-subject_cluster_outlier_removed_output/ subject_cluster_separated_output/ 
-```
-
 ### Commands to do fiber clustering result quality control
 
 **wm_quality_control_tractography.py**
 * This is the same quality control script as in the initial data quality control.
-* Randomly several (two or more or all) subjects' fiber clustering results and run this script to check if the obtained subject-specify clusters are visually similar to the atlas clusters. 
-
-**wm_quality_control_after_clustering.py**
-* This step is do quality control of fiber clustering results across multiple subjects. 
-* This checks that, given the obtained atlas, if the total numbers of fiber clusters across subjects are the same. 
-* Make sure that the fiber clustering results from all subjects are stored in one folder, making one subdirectory corresponding to one subject.
-```
-wm_quality_control_after_clustering.py directory_of_fiber_clusters_from_all_subjects/ qc_output/
-```
-
+* Run this script to view all atlas clusters. 
 
 Please see instructions for **data analysis and visualization** here:
 https://github.com/ljod/whitematteranalysis/wiki/Visualization-and-Analysis-of-Clustered-Tracts
