@@ -10,5 +10,6 @@ The output data, depending on the script that is run, will be clustered or regis
 
 The MRML file, when opened in Slicer, should display something like this, where the spectral embedding has been used to give color to each cluster.
 
+[[https://github.com/SlicerDMRI/whitematteranalysis/blob/master/wma_small.jpg|alt=cluster atlas parcellation]]
 
 
