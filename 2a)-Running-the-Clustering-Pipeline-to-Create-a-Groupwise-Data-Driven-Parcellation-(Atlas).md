@@ -1,4 +1,4 @@
-## Running the Clustering Pipeline
+## Running the Clustering Pipeline to Create a Groupwise Data Driven Parcellation (Atlas)
 
 The commands for running the clustering pipeline are listed below in bold text with a brief explanation of their use. To get more information on any command, run it with the --help flag as follows:
 
