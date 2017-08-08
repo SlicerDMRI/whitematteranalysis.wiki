@@ -72,6 +72,8 @@ path_to_input_vtk groupwise_registraion_directory/registration_atlas.vtk registe
 * Clusters tractography for single cases according to the cluster atlas.
 * This code can (optionally) register the atlas to the subject space (-reg). [currently not supported]
 * This step should be run for each subject in the full dataset to be analyzed.
+* By default this command will cluster ALL input fibers. Analyzing ALL fibers is necessary to do a study. For a quick test, it's possible to use the -f (number of fibers) parameter to cluster a subset of the data. Otherwise avoid the -f parameter.
+* The default minimum fiber length (-l) to be clustered is 60mm. Values in the range of 40-60mm are reasonable for adult brain data. Lower values will include more shorter fibers like the uncinate and can be more appropriate for brains smaller than adult human size. 
 ```
 wm_cluster_from_atlas.py -j 4 -l 40 
 registered_subject_output/subject.vtk atlas_output/iteration_00002/initial_clusters/ subject_cluster_output/
@@ -82,6 +84,7 @@ registered_subject_output/subject.vtk atlas_output/iteration_00002/initial_clust
 * Removes outliers in a subject dataset that was clustered from a cluster atlas.
 * This script uses the atlas to identifies and remove outliers in each cluster of the subject. The atlas must be the same one used to cluster the subject dataset.
 * This is different from the outlier removal process during the atlas generation that is done automatically by the wm_cluster_atlas.py 
+* The default setting for outlier removal is 2 standard deviations from the atlas cluster. 
 ```
 wm_cluster_remove_outliers.py 
 subject_cluster_output/ atlas_output/iteration_00002/initial_clusters/  subject_cluster_outlier_removed_output/
@@ -91,6 +94,7 @@ subject_cluster_output/ atlas_output/iteration_00002/initial_clusters/  subject_
 
 * If bilateral clustering was performed, run this after labeling a subject to separate each cluster into left/right/commissural tracts according to the percentage of each fiber.
 * The output is three directories of fiber bundles according to left hemisphere, right hemisphere, and commissural tracts. Also copies any Slicer MRML scene file that is given as input into the three separate directories.
+* This command should be run on clusters that are in the atlas coordinate system (not subject space).
 ```
 wm_separate_clusters_by_hemisphere.py -pthresh 0.6 -atlasMRML atlas_output/iteration_00002/initial_clusters/clustered_tracts_display_100_percent.mrml 
 subject_cluster_outlier_removed_output/ subject_cluster_separated_output/ 
