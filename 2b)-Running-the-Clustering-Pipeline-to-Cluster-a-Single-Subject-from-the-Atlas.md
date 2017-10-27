@@ -85,7 +85,9 @@ wm_quality_control_after_clustering.py directory_of_fiber_clusters_from_all_subj
 
 
 Please see instructions for **data analysis and visualization** here:
+
 https://github.com/SlicerDMRI/whitematteranalysis/wiki/3)-Visualization-of-Clustered-Tracts
+
 https://github.com/SlicerDMRI/whitematteranalysis/wiki/4)-Measurement-from-Clustered-Tracts
 
 ## Help
