@@ -3,12 +3,12 @@ The endpoint analysis allows users to find fiber clusters according to their end
    
 **wm_harden_transform.py**
 * This script will apply a transform in itk format to a vtk polydata (tractography) file.
-* Use this command to transform fiber clusters from the atlas space to DWI space (individual subject space), to then be able to compare the fiber tract endpoints with subject-specific brain regions.
+* Use this command to transform fiber clusters from the atlas space to DWI space (individual subject space), to then be able to compare the fiber tract endpoints with subject-specific brain regions. 3D Slicer is used to perform the transform.
 * This requires that the label map defining the brain regions has been registered to the DWI data. For example if using Freesurfer, the parcellation and its corresponding T1/T2 must be aligned to the DWI data. 
 * To transform fiber clusters to subject space, multiple transforms may be needed if both affine and nonrigid registrations were conducted when generating the atlas. (If this is the case, be sure to work backward by first applying the inverse of the nonrigid transform followed by the inverse of the affine transform.) 
 * -i needs to be specified for inverse transform to invert the transform files (XX.tfm) generated from the atlas registration. (Note these transforms registered the individual subject data into atlas space, so to reverse the process the inverse transforms are needed.)
 ```
-wm_harden_transform.py subject_cluster_folder output_transformed_cluster_folder -t registered_tractography/output_tractography/itk_txform_SUBID.tfm -i
+wm_harden_transform.py subject_cluster_folder output_transformed_cluster_folder path_to_slicer -t registered_tractography/output_tractography/itk_txform_SUBID.tfm -i
 ```
 
 **wm_measure_endpoint_overlap.py**
