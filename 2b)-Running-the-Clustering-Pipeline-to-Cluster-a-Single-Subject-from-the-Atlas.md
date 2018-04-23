@@ -32,7 +32,7 @@ In this step, a subject is first registered to the atlas. Note that if the subje
 * This should be run before clustering from the atlas (unless you want the output in subject space--in that case, see below -reg parameter).
 * This command can run affine or nonrigid (b-spline) registration. (Always run affine first. Running nonrigid afterwards with the affine output as input will often produce the best results but is not essential.)
 ```
-wm_register_to_atlas_new.py -l 20 -mode affine 
+wm_register_to_atlas_new.py -l 40 -mode affine 
 path_to_input_vtk groupwise_registraion_directory/registration_atlas.vtk registered_subject_output/  
 ```
 
