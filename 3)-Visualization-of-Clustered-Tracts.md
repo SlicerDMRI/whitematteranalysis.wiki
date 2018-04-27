@@ -6,6 +6,7 @@ https://github.com/SlicerDMRI/slicerdmri.github.io/blob/master/docs/tutorials/Di
 ### Visualization
 * Load output clustered_tracts.mrml file into Slicer. This will load all clusters into the scene and display a percentage of the fibers in each cluster.
 * To view 100% of the fibers in all clusters (can be slow depending on the number of fibers clustered), load clustered_tracts_display_100_percent.mrml into Slicer.
+* If using a pre-provided anatomically curated atlas, a mrml file that defines which clusters belonging to a certain anatomical tract (e.g. T_AF.mrml) is provided. Copy this mrml file to the output fiber cluster folder and load it into Slicer. This will visualize all clusters belonging to the anatomical tract. 
 * Use the 3D Slicer Models module (click "include fibers") to conveniently view clusters.
 * Use the 3D Slicer Tractography Display module to change how individual clusters are displayed (e.g. color by fiber orientation or increase the percentage of fibers displayed).
 * Another complementary and useful way to visualize atlas clusters is by running wm_quality_control_tractography.py on the atlas output directory to create html pages displaying all clusters.
