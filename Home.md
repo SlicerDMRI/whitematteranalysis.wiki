@@ -1,4 +1,4 @@
-White Matter Analysis (WMA) provides clustering and tractography analysis tools. For an overview of how to start working with WMA, start here: https://github.com/SlicerDMRI/whitematteranalysis/wiki/2b)-Running-the-Clustering-Pipeline-to-Cluster-a-Single-Subject-from-the-Atlas
+White Matter Analysis (WMA) provides clustering and tractography analysis tools. For an overview of how to start working with WMA, start here: https://github.com/SlicerDMRI/whitematteranalysis/wiki/2c)-Running-the-Clustering-Pipeline-to-Cluster-a-Single-Subject-from-the-Atlas
 
 WMA implements algorithms from publications listed here: http://projects.iq.harvard.edu/whitematteranalysis/publications
 
