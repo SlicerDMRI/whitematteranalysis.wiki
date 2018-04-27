@@ -1,6 +1,6 @@
 ## Running the Clustering Pipeline to Cluster a Single Subject from the Atlas
 
-The following steps assume you have a cluster atlas, i.e. a data-driven parcellation providing a model of common white matter structures in a population, created using whitematteranalysis. This atlas can be created using your own data for a study-specific parcellation (https://github.com/SlicerDMRI/whitematteranalysis/wiki/2a)-Running-the-Clustering-Pipeline-to-Create-a-Study-specific-Groupwise-Data-Driven-Parcellation-Atlas), or you can use an atlas we provide. (More information soon; contact us for details.)
+The following steps assume you have a cluster atlas, i.e. a data-driven parcellation providing a model of common white matter structures in a population, created using whitematteranalysis. This atlas can be created using your own data for a study-specific parcellation (https://github.com/SlicerDMRI/whitematteranalysis/wiki/2a)-Running-the-Clustering-Pipeline-to-Create-a-Study-specific-Groupwise-Data-Driven-Parcellation-Atlas), or you can use an atlas we provide (https://github.com/SlicerDMRI/whitematteranalysis/wiki/2b)-Downloading-a-Preprovided-Anatomically-Curated-Parcellation-Atlas).
 
 The commands for running the clustering pipeline are listed below in bold text with a brief explanation of their use. To get more information on any command, run it with the --help flag as follows:
 
