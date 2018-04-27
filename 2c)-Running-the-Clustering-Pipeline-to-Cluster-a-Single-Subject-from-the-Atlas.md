@@ -64,6 +64,7 @@ subject_cluster_output/ atlas_output/iteration_00002/initial_clusters/  subject_
 * If bilateral clustering was performed, and separate visualization or measurement of each hemisphere is needed, run this after labeling a subject to separate each cluster into left/right/commissural tracts according to the percentage of each fiber.
 * The output is three directories of fiber bundles according to left hemisphere, right hemisphere, and commissural tracts. Also copies any Slicer MRML scene file that is given as input into the three separate directories.
 * This command should be run on clusters that are in the atlas coordinate system (not subject space).
+* A parameter ''-pthresh'' needs to be specified (default 0.6) to decide if a cluster is a commissural tract or a hemispheric tract. This parameter can be skipped when using a pre-provided atlas because a cluster location file that defines the commissural and hemispheric clusters is provided. In this situation, use ''-clusterLocationFile'' to specify the path of the location file.
 ```
 wm_separate_clusters_by_hemisphere.py -pthresh 0.6 -atlasMRML atlas_output/iteration_00002/initial_clusters/clustered_tracts_display_100_percent.mrml 
 subject_cluster_outlier_removed_output/ subject_cluster_separated_output/ 
