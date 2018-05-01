@@ -68,6 +68,11 @@ subject_cluster_output/ atlas_output/iteration_00002/initial_clusters/  subject_
 ```
 wm_separate_clusters_by_hemisphere.py -pthresh 0.6 -atlasMRML atlas_output/iteration_00002/initial_clusters/clustered_tracts_display_100_percent.mrml 
 subject_cluster_outlier_removed_output/ subject_cluster_separated_output/ 
+
+or 
+
+wm_separate_clusters_by_hemisphere.py -clusterLocationFile atlas_folder/cluster_hemisphere_location.txt -atlasMRML atlas_output/iteration_00002/initial_clusters/clustered_tracts_display_100_percent.mrml 
+subject_cluster_outlier_removed_output/ subject_cluster_separated_output/ 
 ```
 
 ### Commands to do fiber clustering result quality control
