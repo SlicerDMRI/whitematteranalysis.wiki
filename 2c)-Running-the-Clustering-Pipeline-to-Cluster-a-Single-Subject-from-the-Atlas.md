@@ -75,6 +75,21 @@ wm_separate_clusters_by_hemisphere.py -clusterLocationFile atlas_folder/cluster_
 subject_cluster_outlier_removed_output/ subject_cluster_separated_output/ 
 ```
 
+**wm_append_clusters.py**
+
+* This code appends multiple fiber clusters into a larger fiber tract.
+* This is normally performed when it is known certain fiber clusters belonging to a white matter structure. 
+* If using a pre-provided anatomically curated atlas, a parameter ''-tractMRML'' can be used to specify the path to a MRML file. Then, the code will look up all clusters defined in the MRML file and append these clusters together.
+* If one needs to manually specify which clusters to be appended, a parameter ''-clusterList'' can be used.
+
+```
+wm_append_clusters.py input_fiber_cluster_folder output_folder -appendedTractName T_AF -tractMRML atlas_folder/T_AF.mrml
+
+or 
+
+wm_append_clusters.py input_fiber_cluster_folder output_folder -appendedTractName T_appended -clusterList 1,4,6,345
+```
+
 ### Commands to do fiber clustering result quality control
 
 **wm_quality_control_tractography.py**
