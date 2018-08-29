@@ -2,11 +2,10 @@
 * In order to measure from all individual clusters across all subjects, use this command.
 * wm_measure_all_subjects.py
 
-### Measurement using a fiber hierarchy
-* In order to measure using a fiber hierarchy, which allows grouping of clusters according to anatomical criteria for a study, it is currently necessary to measure from each subject individually. This can be done on the command line using the Slicer Fiber Tract Scalar Measurements module as follows.
-* The Fiber Tract Scalar Measurements module takes as input the MRML file with the hierarchy, and outputs measured values in each structure of the hierarchy. It can also simply measure all fiber files in a directory.
-* The output of the Fiber Tract Scalar Measurements module is a comma-separated or tab-separated file that can be viewed in Excel or any other spreadsheet program.
-* To measure automatically from all fiber clusters in a directory:
+### Measurement of fiber clusters/tracts by folder
+* The Tractography Measurements module takes an input of a folder containing fiber clusters/tracts (vtk/vtp), and outputs measured values of each input file.
+* The output of the Tractography Measurements module is a comma-separated or tab-separated file that can be viewed in Excel or any other spreadsheet program.
+* To measure automatically from all fiber clusters/tracts in a directory:
 ```
 cli=SLICER_SUPERBUILD_PATH/Slicer-build/lib/Slicer-4.5/cli-modules/FiberTractMeasurements
 inputdir=PATH_OF_FIBER_CLUSTERS
@@ -17,6 +16,9 @@ $cli --inputtype Fibers_File_Folder --inputdirectory $inputdir --outputfile $out
 ```
 ~/software/Slicer-nightlies/Slicer-4.4.0-2015-10-26-linux-amd64/Slicer --launch ~/software/Slicer-nightlies/Slicer-4.4.0-2015-10-26-linux-amd64/lib/Slicer-4.4/cli-modules/FiberTractMeasurements -f Column_Hierarchy -i  Fibers_File_Folder --inputdirectory 1T_fw_subjID_clean_reg_reg --outputfile 1T_fw_subjID_clean_reg_reg.csv
 ```
+
+### Measurement using a fiber hierarchy
+* In order to measure using a fiber hierarchy, which allows grouping of clusters according to anatomical criteria for a study, it is currently necessary to measure from each subject individually. This can be done on the command line using the Slicer Fiber Tract Scalar Measurements module as follows.
 
 * To measure using a fiber hierarchy (for example to combine corpus subregions together and correctly measure their mean FA):
 ```
