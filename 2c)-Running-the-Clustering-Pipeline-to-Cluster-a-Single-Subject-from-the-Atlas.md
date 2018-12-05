@@ -77,6 +77,21 @@ wm_separate_clusters_by_hemisphere.py -clusterLocationFile atlas_folder/cluster_
 subject_cluster_outlier_removed_output/ subject_cluster_separated_output/ 
 ```
 
+**wm_harden_transform.py**
+
+* This code transforms the obtain fiber clusters in the atlas space back to the DWI space.
+* This code applies the inverse transformation matrix (a .tfm file) computed in the above tractography registration step to the fiber cluster files. 
+* 3D Slicer is needed to do the transformation. 
+* If a two-step registration of 'affine+nonrigid' was used, a two-step transformation is needed, including a first inverse-nonrigid (using the tmf file in the nonrigid registration result folder) and then an inverse-affine (using the tmf file in the affine registration result folder) with the inverse-nonrigid output as input. 
+* Make sure '-i' (inverse transform) is specified in the command.
+* This code will need X display mode because it starts a 3D Slicer for the transformation. If running this code in an environment without X display support (e.g. a high performance cluster server), one can add 'xvfb-run' before the below command to run it in a virtual X server environment. 
+
+```
+wm_harden_transform.py -i -t registered_subject_output/output_tractography/transformation_file.tfm 
+subject_cluster_outlier_removed_output transformed_cluster_output path_to_Slicer
+```
+
+
 **wm_append_clusters.py**
 
 * This code appends multiple fiber clusters into a larger fiber tract.
