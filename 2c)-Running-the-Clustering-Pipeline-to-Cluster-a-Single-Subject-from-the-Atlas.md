@@ -94,7 +94,7 @@ subject_cluster_outlier_removed_output transformed_cluster_output path_to_Slicer
 
 **wm_separate_clusters_by_hemisphere.py (in subject DWI space)**
 
-* This step runs the same script as the hemisphere separation in the atlas space, but now it separates that fiber clusters that have been transformed back to the subject DWI space.
+* This step runs the same script as the hemisphere separation in the atlas space, but now it separates the fiber clusters that have been transformed back to the subject DWI space.
 * Make sure that the hemisphere separation in the atlas space has been performed. (Fiber hemisphere location needs to be decided in the atlas space.)
 
 ```
