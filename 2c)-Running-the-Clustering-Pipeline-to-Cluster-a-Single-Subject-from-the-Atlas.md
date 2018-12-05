@@ -30,7 +30,9 @@ In this step, a subject is first registered to the atlas. Note that if the subje
 
 * This code registers a single subject to the registration_atlas.vtk that was created by multisubject registration.
 * This should be run before clustering from the atlas (unless you want the output in subject space--in that case, see below -reg parameter).
-* This command can run affine or nonrigid (b-spline) registration. (Always run affine first. Running nonrigid afterwards with the affine output as input will often produce the best results but is not essential.)
+* This command can run tractography registration with options of different modes, including: 'rigid_affine_fast', 'affine' and 'nonrigid' (b-spline).
+* For tractography data that has relatively similar shape to the atlas, e.g., tractography computed from a healthy adult dataset, a two-step registration of 'affine+ nonrigid' is recommended: first running affine then running nonrigid afterwards with the affine output as input. 
+* For tractography data computed from a dataset, e.g. of a brain tumor patient and a very young clild, a single-step registration of 'rigid_affine_fast' is recommended. This is because this mode is more robust to the tractography data with different shape to the atlas. For example, shape of local fiber tracts can be changed by tumor and edema in a brain tumor patient dataset. 
 ```
 wm_register_to_atlas_new.py -l 40 -mode affine 
 path_to_input_vtk groupwise_registraion_directory/registration_atlas.vtk registered_subject_output/  
