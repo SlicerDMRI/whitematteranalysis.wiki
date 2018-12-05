@@ -46,7 +46,7 @@ path_to_input_vtk groupwise_registraion_directory/registration_atlas.vtk registe
 * By default this command will cluster ALL input fibers. Analyzing ALL fibers is necessary to do a study. For a quick test, it's possible to use the -f (number of fibers) parameter to cluster a subset of the data. Otherwise avoid the -f parameter.
 * The default minimum fiber length (-l) to be clustered is 60mm. Values in the range of 40-60mm are reasonable for adult brain data. Lower values will include more fibers in shorter tracts like the uncinate and can be more appropriate for brains smaller than adult human size. 
 ```
-wm_cluster_from_atlas.py -j 4 -l 40 
+wm_cluster_from_atlas.py -l 40 
 registered_subject_output/subject.vtk atlas_output/iteration_00002/initial_clusters/ subject_cluster_output/
 ```
 
