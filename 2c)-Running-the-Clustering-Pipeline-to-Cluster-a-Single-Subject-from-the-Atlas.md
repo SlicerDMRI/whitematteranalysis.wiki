@@ -80,7 +80,7 @@ subject_cluster_outlier_removed_output/ subject_cluster_separated_output/
 
 **wm_harden_transform.py**
 
-* This code transforms the obtain fiber clusters in the atlas space back to the DWI space.
+* This code transforms the fiber clusters in the atlas space back to the DWI space.
 * This code applies the inverse transformation matrix (a .tfm file) computed in the above tractography registration step to the fiber cluster files. 
 * 3D Slicer is needed to do the transformation. 
 * If a two-step registration of 'affine+nonrigid' was used, a two-step transformation is needed, including a first inverse-nonrigid (using the tmf file in the nonrigid registration result folder) and then an inverse-affine (using the tmf file in the affine registration result folder) with the inverse-nonrigid output as input. 
