@@ -1,6 +1,10 @@
 ## Downloading a Pre-provided Fiber clustering Atlas
 
-The command for downloading a pre-provided atlas is list below. To get more information on any command, run it with the --help flag as follows:
+Please see instructions here: 
+https://github.com/SlicerDMRI/ORG-Atlases#2-download-the-org-atlas-for-subject-specific-tractography-parcellation
+
+
+<!--- The command for downloading a pre-provided atlas is list below. To get more information on any command, run it with the --help flag as follows:
 
 ```
 wm_NAME_OF_SCRIPT.py --help
@@ -16,4 +20,4 @@ The output file(s) will be created in the output directory you specify. The outp
 * Multiple mrml files (such as T_AF.mrml, T_CST.mrml, T_ILF.mrml, etc.) will be downloaded if the requested atlas is anatomically curated. For an uncurated atlas, there will not be such mrml files. 
 ```
 wm_download_anatomically_curated_atlas.py -atlas ORG-800FC-100HCP atlas_output_folder
-```
+``` --->
